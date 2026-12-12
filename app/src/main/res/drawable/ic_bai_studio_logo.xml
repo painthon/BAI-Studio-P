@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="40dp"
+    android:viewportWidth="160"
+    android:viewportHeight="40">
+
+    <!-- BAI-Studio Icon Badge (Left) -->
+    <!-- Calibration Circle Accent -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4038BDF8"
+        android:strokeWidth="1.2"
+        android:pathData="M20,6 A14,14 0 1,1 19.99,6 Z" />
+
+    <!-- Left Spine -->
+    <path
+        android:fillColor="#FF2563EB"
+        android:pathData="M12,10 L15,10 L15,30 L12,30 Z" />
+
+    <!-- Upper B Loop -->
+    <path
+        android:fillColor="#FF3B82F6"
+        android:fillType="evenOdd"
+        android:pathData="M15,10 L23,10 L26,13 L26,17 L23,20 L15,20 Z M17,12 L21,12 L23,14 L23,16 L21,18 L17,18 Z" />
+
+    <!-- Lower B Loop -->
+    <path
+        android:fillColor="#FF1D4ED8"
+        android:fillType="evenOdd"
+        android:pathData="M15,19 L24,19 L28,23 L28,27 L24,30 L15,30 Z M17,21 L22,21 L24,23 L24,27 L22,28 L17,28 Z" />
+
+    <!-- Central Neural Node -->
+    <path
+        android:fillColor="#FF00E5FF"
+        android:pathData="M20,18 L22,20 L20,22 L18,20 Z" />
+
+    <!-- RF Wave Pulses -->
+    <path
+        android:fillColor="#6638BDF8"
+        android:pathData="M29,17 L30.5,18.5 L30.5,21.5 L29,23 L28,22 L29.2,20.8 L29.2,19.2 L28,18 Z" />
+
+    <!-- "BAI" Wordmark Vectors -->
+    <!-- Letter 'B' -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M40,11 H48 C51.5,11 53.5,12.5 53.5,15 C53.5,16.8 52,18 50.2,18.5 C52.5,19 54,20.5 54,23.2 C54,26.5 51.5,29 47.8,29 H40 Z M43.2,13.6 V18.2 H47.5 C49.2,18.2 50.5,17.2 50.5,15.8 C50.5,14.5 49.2,13.6 47.5,13.6 Z M43.2,20.6 V26.4 H47.8 C49.8,26.4 51,25.2 51,23.5 C51,21.8 49.8,20.6 47.8,20.6 Z" />
+
+    <!-- Letter 'A' -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M60.5,11 L67,29 H63.6 L62.2,24.8 H58.5 L57.1,29 H54 Z M60.3,15.6 L59.1,22.2 H61.6 Z" />
+
+    <!-- Letter 'I' -->
+    <path
+        android:fillColor="#FF38BDF8"
+        android:pathData="M70,11 H73.2 V29 H70 Z" />
+
+    <!-- Subtle Hyphen / Dot -->
+    <path
+        android:fillColor="#FF00E5FF"
+        android:pathData="M76,19 H79 V21 H76 Z" />
+
+    <!-- "STUDIO" High-Tech Text -->
+    <!-- S -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M83,17 C83,13 88,13 88,15 H86 C86,14.2 84.8,14.2 84.8,15 C84.8,16.5 88,16.8 88,19 C88,21.2 85,21.2 83,20.5 L83.4,19.2 C84.5,19.8 86.2,19.8 86.2,19 C86.2,17.5 83,17.2 83,17 Z" />
+    <!-- T -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M89.5,13.5 H95 V15 H93 V21 H91.5 V15 H89.5 Z" />
+    <!-- U -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M96.5,13.5 H98 V18.5 C98,20 99,20 100,20 C101,20 102,20 102,18.5 V13.5 H103.5 V18.5 C103.5,21 101.5,21.2 100,21.2 C98.5,21.2 96.5,21 96.5,18.5 Z" />
+    <!-- D -->
+    <path
+        android:fillColor="#94A3B8"
+        android:fillType="evenOdd"
+        android:pathData="M105,13.5 H108.5 C111,13.5 112,15 112,17.2 C112,19.5 111,21 108.5,21 H105 Z M106.5,15 V19.5 H108.5 C109.8,19.5 110.5,18.5 110.5,17.2 C110.5,16 109.8,15 108.5,15 Z" />
+    <!-- I -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M113.5,13.5 H115 V21 H113.5 Z" />
+    <!-- O -->
+    <path
+        android:fillColor="#94A3B8"
+        android:fillType="evenOdd"
+        android:pathData="M116.5,17.2 C116.5,15 117.8,13.5 120.2,13.5 C122.6,13.5 124,15 124,17.2 C124,19.5 122.6,21 120.2,21 C117.8,21 116.5,19.5 116.5,17.2 Z M118,17.2 C118,18.6 118.8,19.7 120.2,19.7 C121.6,19.7 122.4,18.6 122.4,17.2 C122.4,15.8 121.6,14.8 120.2,14.8 C118.8,14.8 118,15.8 118,17.2 Z" />
+
+</vector>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!--
+        "/sdcard/..." literals throughout BAI-Studio refer to the remote ESP32-S3
+        Bruce Firmware microSD filesystem accessed over BLE, Wi-Fi, or USB Serial —
+        not Android's local external storage directory.
+    -->
+    <issue id="SdCardPath" severity="ignore" />
+</lint>

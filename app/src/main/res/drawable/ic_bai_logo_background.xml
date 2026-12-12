@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Executive deep midnight slate base -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#FF0B0F19"
+                android:centerColor="#FF090D15"
+                android:endColor="#FF04060A" />
+        </shape>
+    </item>
+
+    <!-- Professional executive cobalt & sapphire ambient bloom -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="60dp"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:startColor="#382563EB"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+
+    <!-- Subtle electric cyan focus ring -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="34dp"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:startColor="#2038BDF8"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>

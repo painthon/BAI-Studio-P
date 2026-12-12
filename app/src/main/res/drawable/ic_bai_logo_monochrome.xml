@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer calibration ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.2"
+        android:pathData="M54,20 A34,34 0 1,1 53.99,20 Z" />
+
+    <!-- Cardinal alignment nodes -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M53,17 H55 V23 H53 Z M53,85 H55 V91 H53 Z M17,53 H23 V55 H17 Z M85,53 H91 V55 H85 Z" />
+
+    <!-- Left Spine Pillar -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M34,30 L41,30 L41,78 L34,78 L32,76 L32,32 Z" />
+
+    <!-- Upper "B" Loop -->
+    <path
+        android:fillColor="#E6000000"
+        android:fillType="evenOdd"
+        android:pathData="M41,30 L63,30 L71,38 L71,46 L65,52 L41,52 Z M47,36 L59,36 L64,41 L64,44 L60,47 L47,47 Z" />
+
+    <!-- Lower "B" Loop -->
+    <path
+        android:fillColor="#B3000000"
+        android:fillType="evenOdd"
+        android:pathData="M41,50 L66,50 L75,59 L75,69 L66,78 L41,78 Z M47,56 L62,56 L67,61 L67,67 L62,72 L47,72 Z" />
+
+    <!-- Central Neural Diamond Core -->
+    <path
+        android:fillColor="#80000000"
+        android:pathData="M52,46 L58,52 L52,58 L46,52 Z" />
+
+    <!-- Sub-GHz / RF Wave Pulse Accents -->
+    <path
+        android:fillColor="#80000000"
+        android:pathData="M78,44 L81,48 L81,56 L78,60 L76,58 L78,54 L78,50 L76,46 Z" />
+    <path
+        android:fillColor="#4D000000"
+        android:pathData="M83,40 L86,45 L86,59 L83,64 L81,62 L83,58 L83,46 L81,42 Z" />
+
+</vector>

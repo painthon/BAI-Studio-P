@@ -1,0 +1,28 @@
+*.iml
+.gradle/
+.kotlin/
+/.idea/
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+
+# Local SDK, signing credentials & secrets (never commit)
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore/
+.env
+.env.*
+
+# Build outputs, logs & profiling dumps
+*.apk
+*.aab
+*.log
+*.hprof
+__pycache__/
+*.pyc
