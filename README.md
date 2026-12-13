@@ -15,6 +15,11 @@ Android companion app for controlling a **LilyGO T-Embed CC1101 Plus** running *
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-purple.svg)](https://kotlinlang.org)
 [![Bruce Firmware](https://img.shields.io/badge/Bruce_Firmware-Beta_(dev)-9B51E0.svg)](https://github.com/BruceDevices/firmware)
+[![Release](https://img.shields.io/github/v/release/painthon/BAI-Studio-P?label=Release)](https://github.com/painthon/BAI-Studio-P/releases/latest)
+[![Download APK](https://img.shields.io/badge/Download-Signed_APK_(v1.0.0)-brightgreen.svg)](https://github.com/painthon/BAI-Studio-P/releases/download/v1.0.0/BAI-Studio-P-release.apk)
+
+> [!TIP]
+> **Don't want to build from source?** **[Download the signed APK (`v1.0.0`)](https://github.com/painthon/BAI-Studio-P/releases/download/v1.0.0/BAI-Studio-P-release.apk)** directly and install it on your Android 8.0+ device, or view [GitHub Releases](https://github.com/painthon/BAI-Studio-P/releases/latest).
 
 > **Quick Navigation**: [Overview](#overview) • [Quick Start](#quick-start) • [What's Inside](#whats-inside) • [AI Backends](#ai-backends) • [Architecture](#architecture) • [Troubleshooting](#troubleshooting)  
 > **Manual & Docs**: [Documentation Hub](docs/README.md) • [User Guide & Manual](docs/USER_GUIDE.md) • [Capabilities Reference](docs/CAPABILITIES.md) • [System Architecture](docs/architecture.md) • [AI Router](docs/AI_ROUTER.md) • [Firmware Guide](firmware/README.md)
@@ -43,7 +48,10 @@ The LilyGO T-Embed CC1101 Plus running Bruce Firmware Beta packs an ESP32-S3, CC
 | **Android Phone** | Android 8.0+ (API 26+), Bluetooth LE, Wi-Fi, optional USB-C OTG cable for direct flashing/serial |
 | **AI Backend** | *Optional for manual tabs.* Local Model (`OlliteRT`, `Ollama`, `llama.cpp`) or any HTTPS OpenAI-compatible API |
 
-### 1. Build & Install
+### 1. Install or Build
+
+- **Pre-built Release (No Build Required)**: **[Download `BAI-Studio-P-release.apk` (`v1.0.0`)](https://github.com/painthon/BAI-Studio-P/releases/download/v1.0.0/BAI-Studio-P-release.apk)** directly (or browse [GitHub Releases](https://github.com/painthon/BAI-Studio-P/releases/latest)) and install it on your Android 8.0+ device.
+- **Build from Source**:
 
 ```bash
 git clone https://github.com/painthon/BAI-Studio-P.git
