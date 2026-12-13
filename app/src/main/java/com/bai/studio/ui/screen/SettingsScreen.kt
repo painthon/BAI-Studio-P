@@ -95,6 +95,7 @@ fun SettingsScreen(
                 HardwareAndPermissionsSection(
                     state = state,
                     onAutoConnectChange = viewModel::setAutoConnect,
+                    onExternalNrf24Change = viewModel::setExternalNrf24Enabled,
                     onEditProjectPath = { showPathDialog = true },
                     onGrantProjectScope = viewModel::grantProjectPermission,
                     onRevokePermission = viewModel::revokePermission,
@@ -486,6 +487,7 @@ private fun AgentControlsSection(
 private fun HardwareAndPermissionsSection(
     state: SettingsState,
     onAutoConnectChange: (Boolean) -> Unit,
+    onExternalNrf24Change: (Boolean) -> Unit,
     onEditProjectPath: () -> Unit,
     onGrantProjectScope: () -> Unit,
     onRevokePermission: (String) -> Unit,
@@ -507,6 +509,13 @@ private fun HardwareAndPermissionsSection(
                 subtitle = "Reconnect automatically over BLE when available",
                 checked = state.autoConnect,
                 onCheckedChange = onAutoConnectChange
+            )
+            HorizontalDivider()
+            SettingsToggleRow(
+                title = "External nRF24 Module",
+                subtitle = "Show 2.4 GHz nRF24L01+ tools (MouseJack, Sniff, Jammer) for external or Plus hardware",
+                checked = state.externalNrf24Enabled,
+                onCheckedChange = onExternalNrf24Change
             )
             HorizontalDivider()
             Row(

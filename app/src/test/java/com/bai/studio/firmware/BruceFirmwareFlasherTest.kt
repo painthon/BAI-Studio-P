@@ -199,4 +199,19 @@ class BruceFirmwareFlasherTest {
             com.bai.studio.ble.BruceProtocol.buildRfidEmulateArgsCommand("AA:BB:CC:DD")
         )
     }
+
+    @Test
+    fun `board variant targets T-Embed CC1101 and prompt gates nRF24`() {
+        assertEquals("T-Embed CC1101", BruceBoardVariant.T_EMBED_CC1101.displayName)
+        assertEquals("Bruce-lilygo-t-embed-cc1101.bin", BruceBoardVariant.T_EMBED_CC1101.assetName)
+
+        val defaultPrompt = com.bai.studio.ai.BaiPrompts.systemPrompt(externalNrf24Enabled = false)
+        assertTrue(defaultPrompt.contains("LilyGO T-Embed CC1101"))
+        assertFalse(defaultPrompt.contains("nrf24_scan"))
+        assertFalse(defaultPrompt.contains("nrf24_mousejack"))
+
+        val nrfPrompt = com.bai.studio.ai.BaiPrompts.systemPrompt(externalNrf24Enabled = true)
+        assertTrue(nrfPrompt.contains("nrf24_scan"))
+        assertTrue(nrfPrompt.contains("nrf24_mousejack"))
+    }
 }

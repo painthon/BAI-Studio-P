@@ -5,7 +5,7 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
 
-    <!-- External Sub-GHz / CC1101 Plus Antenna -->
+    <!-- External Sub-GHz / CC1101 Antenna -->
     <path
         android:fillColor="#FF2563EB"
         android:pathData="M6,1.5 H8 V6 H6 Z" />

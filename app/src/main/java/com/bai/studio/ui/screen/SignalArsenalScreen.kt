@@ -771,7 +771,7 @@ private fun EmptySignalsPlaceholder(type: SignalType) {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Text(
-            "Captures will appear here when you record signals with your CC1101 Plus",
+            "Captures will appear here when you record signals with your T-Embed CC1101",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
             modifier = Modifier.padding(top = 8.dp)

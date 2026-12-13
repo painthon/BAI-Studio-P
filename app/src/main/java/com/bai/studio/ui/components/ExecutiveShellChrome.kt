@@ -3,6 +3,8 @@ package com.bai.studio.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -22,8 +24,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.AccountTree
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -110,8 +117,11 @@ fun BaiExecutiveTopBar(
     appTitle: String,
     activeRouteTitle: String,
     preset: BaiThemePreset,
+    activeRoute: String? = null,
     onOpenCoach: () -> Unit = {},
     onOpenDocs: () -> Unit = {},
+    onOpenDojo: () -> Unit = {},
+    onOpenMindMap: () -> Unit = {},
     onOpenCommandPalette: () -> Unit,
     onCycleTheme: () -> Unit
 ) {
@@ -135,105 +145,156 @@ fun BaiExecutiveTopBar(
             )
         )
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Row(
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.weight(1f)
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(8.dp)
-                        .clip(CircleShape)
-                        .background(colors.accentPrimary)
-                )
-                Text(
-                    text = appTitle,
-                    color = colors.textPrimary,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                BaiStatusPill(
-                    label = activeRouteTitle,
-                    color = colors.accentPrimary
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(colors.accentPrimary)
+                    )
+                    Text(
+                        text = appTitle,
+                        color = colors.textPrimary,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    BaiStatusPill(
+                        label = activeRouteTitle,
+                        color = colors.accentPrimary
+                    )
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    TopBarQuickPill(
+                        label = "Menu",
+                        icon = Icons.Default.Apps,
+                        color = colors.textSecondary,
+                        selected = false,
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onOpenCommandPalette()
+                        }
+                    )
+                    TopBarQuickPill(
+                        label = "Theme",
+                        icon = Icons.Default.Palette,
+                        color = colors.accentSecondary,
+                        selected = false,
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onCycleTheme()
+                        }
+                    )
+                }
             }
 
             Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Surface(
-                    shape = RoundedCornerShape(BaiTokens.RadiusPill),
-                    color = colors.accentSecondary.copy(alpha = 0.14f),
-                    border = BorderStroke(BaiTokens.BorderHairline, colors.accentSecondary.copy(alpha = 0.45f)),
-                    modifier = Modifier.clickable {
+                TopBarQuickPill(
+                    label = "Docs",
+                    icon = Icons.AutoMirrored.Filled.MenuBook,
+                    color = colors.accentSecondary,
+                    selected = activeRoute == "bruce_docs",
+                    onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onOpenDocs()
                     }
-                ) {
-                    Text(
-                        text = "Docs",
-                        color = colors.accentSecondary,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                    )
-                }
-                Surface(
-                    shape = RoundedCornerShape(BaiTokens.RadiusPill),
-                    color = colors.accentPrimary.copy(alpha = 0.14f),
-                    border = BorderStroke(BaiTokens.BorderHairline, colors.accentPrimary.copy(alpha = 0.45f)),
-                    modifier = Modifier.clickable {
+                )
+                TopBarQuickPill(
+                    label = "Dojo",
+                    icon = Icons.Default.FitnessCenter,
+                    color = colors.accentPrimary,
+                    selected = activeRoute == "bruce_dojo",
+                    onClick = {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onOpenDojo()
+                    }
+                )
+                TopBarQuickPill(
+                    label = "Coach",
+                    icon = Icons.Default.School,
+                    color = colors.accentPrimary,
+                    selected = false,
+                    onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onOpenCoach()
                     }
-                ) {
-                    Text(
-                        text = "Coach",
-                        color = colors.accentPrimary,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-                    )
-                }
-                IconButton(
+                )
+                TopBarQuickPill(
+                    label = "Map",
+                    icon = Icons.Default.AccountTree,
+                    color = colors.accentSecondary,
+                    selected = false,
                     onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onOpenCommandPalette()
-                    },
-                    modifier = Modifier.size(34.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Search,
-                        contentDescription = "Command Palette",
-                        tint = colors.textSecondary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-                IconButton(
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onCycleTheme()
-                    },
-                    modifier = Modifier.size(34.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Palette,
-                        contentDescription = "Switch Theme (${preset.displayName})",
-                        tint = colors.accentSecondary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
+                        onOpenMindMap()
+                    }
+                )
             }
+        }
+    }
+}
+
+@Composable
+private fun TopBarQuickPill(
+    label: String,
+    icon: ImageVector,
+    color: Color,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(BaiTokens.RadiusPill),
+        color = color.copy(alpha = if (selected) 0.28f else 0.12f),
+        border = BorderStroke(
+            BaiTokens.BorderHairline,
+            color.copy(alpha = if (selected) 0.85f else 0.42f)
+        ),
+        modifier = Modifier.clickable(onClick = onClick)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = color,
+                modifier = Modifier.size(13.dp)
+            )
+            Text(
+                text = label,
+                color = color,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1
+            )
         }
     }
 }

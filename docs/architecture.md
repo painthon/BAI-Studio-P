@@ -91,7 +91,7 @@ sequenceDiagram
    - API keys, widget HMAC/auth tokens, and MindMap documents are encrypted with AES-256-GCM (`EncryptedSharedPreferences`) and fail closed rather than degrading to plaintext storage.
    - `android:allowBackup="false"`, `backup_rules.xml`, and `data_extraction_rules.xml` exclude databases, preferences, and internal files from cloud backup and USB/device-to-device transfer.
 2. **Network & SSRF Isolation**:
-   - `network_security_config.xml` disables cleartext traffic globally, permitting HTTP/WS strictly to loopback (`127.0.0.1`, `localhost`) and local Bruce hardware WebUI (`192.168.4.1`, `bruce.local`) without subdomains.
+   - `network_security_config.xml` permits cleartext HTTP/WS at the OS policy layer so Bruce Wi-Fi Direct Link can connect to any arbitrary LAN/STA/AP IP (since Android XML config does not support IP CIDR ranges), while `BaiHttp.client(allowCleartext = false)` enforces TLS-only (`ConnectionSpec.MODERN_TLS` / `COMPATIBLE_TLS`) and `BaiHttp.validateRemoteUrl()` enforces HTTPS + public-DNS SSRF protection for remote downloads and scrapes.
    - `BaiHttp.validateRemoteUrl` + `publicOnlyDns` enforce HTTPS, reject loopback/private/link-local/multicast/`.local` targets at both URL-parse and DNS-resolution time, disable automatic cross-protocol redirects, and cap response sizes via `readBoundedBytes`.
 3. **Command & Path Sanitization**:
    - `BruceProtocol.validateStoragePath` and `SecurityUtils` reject directory traversal (`..`), null bytes, control characters, and shell metacharacters across all CLI commands and `/sdcard/` file operations.

@@ -8,6 +8,7 @@ import com.bai.studio.ble.BruceTransportMultiplexer
 import com.bai.studio.ble.DeviceFileSystem
 import com.bai.studio.ble.WiFiNetwork
 import com.bai.studio.ble.WifiConnectionState
+import com.bai.studio.data.SettingsStore
 import com.bai.studio.domain.model.IrPayloadGenerator
 import com.bai.studio.domain.model.SubGhzPayloadGenerator
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -27,8 +28,12 @@ import javax.inject.Inject
 class WirelessOpsViewModel @Inject constructor(
     private val bruceProtocol: BruceProtocol,
     private val transportMultiplexer: BruceTransportMultiplexer,
-    private val fileSystem: DeviceFileSystem
+    private val fileSystem: DeviceFileSystem,
+    settingsStore: SettingsStore
 ) : ViewModel() {
+
+    val externalNrf24Enabled: StateFlow<Boolean> = settingsStore.externalNrf24Enabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     enum class OpsSubTab(val label: String) {
         WIFI("Wi-Fi / Portal"),

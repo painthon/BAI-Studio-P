@@ -66,7 +66,8 @@ object AppModule {
             writeTimeoutSec = 60,
             followRedirects = false,
             followSslRedirects = false,
-            retryOnConnectionFailure = true
+            retryOnConnectionFailure = true,
+            allowCleartext = true
         )
     }
 }

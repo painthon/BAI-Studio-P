@@ -25,6 +25,7 @@ fun BruceAllToolsScreen(
     val statusBanner by viewModel.statusBanner.collectAsState()
     val errorBanner by viewModel.errorBanner.collectAsState()
     val logs by viewModel.consoleLogs.collectAsState()
+    val externalNrf24Enabled by viewModel.externalNrf24Enabled.collectAsState()
 
     val listState = rememberLazyListState()
 
@@ -43,7 +44,11 @@ fun BruceAllToolsScreen(
     ) {
         BruceAttackHeader(
             title = "All Bruce Beta Tools",
-            subtitle = "IR, Sub-GHz RF, nRF24, FM, BadUSB/HID, Wire, GPS & BruceJS",
+            subtitle = if (externalNrf24Enabled) {
+                "IR, Sub-GHz RF, nRF24, FM, BadUSB/HID, Wire, GPS & BruceJS"
+            } else {
+                "IR, Sub-GHz RF, FM, BadUSB/HID, Wire, GPS & BruceJS"
+            },
             activeTransport = activeTransport,
             isBusy = isBusy,
             statusBanner = statusBanner,
@@ -148,50 +153,52 @@ fun BruceAllToolsScreen(
                 }
             }
 
-            // 3. nRF24 (NRF24.cpp)
-            item {
-                BruceSectionCard(
-                    title = "nRF24 2.4GHz (NRF24)",
-                    subtitle = "Info, Spectrum, MouseJack, Jammer, Sniff & Attack"
-                ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { viewModel.nrfInfo() }, enabled = !isBusy, modifier = Modifier.weight(1f)) { Text("Info") }
-                        OutlinedButton(onClick = { viewModel.nrfSpectrum() }, enabled = !isBusy, modifier = Modifier.weight(1f)) { Text("Spectrum") }
-                        Button(onClick = { viewModel.nrfMouseJack() }, enabled = !isBusy, modifier = Modifier.weight(1f)) { Text("MouseJack") }
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedTextField(
-                            value = nrfChannel,
-                            onValueChange = { nrfChannel = it.filter(Char::isDigit) },
-                            label = { Text("Ch (0-125)") },
-                            singleLine = true,
-                            modifier = Modifier.weight(0.8f)
-                        )
-                        OutlinedButton(
-                            onClick = { viewModel.nrfSniff(nrfChannel.toIntOrNull()) },
-                            enabled = !isBusy,
-                            modifier = Modifier.weight(1f)
-                        ) { Text("Sniff") }
-                        Button(
-                            onClick = { viewModel.nrfJammer() },
-                            enabled = !isBusy,
-                            colors = ButtonDefaults.buttonColors(containerColor = RiskHigh),
-                            modifier = Modifier.weight(1f)
-                        ) { Text("NRF Jammer") }
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedTextField(
-                            value = nrfTargetAddr,
-                            onValueChange = { nrfTargetAddr = it },
-                            label = { Text("Target Address (Hex)") },
-                            singleLine = true,
-                            modifier = Modifier.weight(1.3f)
-                        )
-                        Button(
-                            onClick = { viewModel.nrfAttack(nrfTargetAddr) },
-                            enabled = !isBusy && nrfTargetAddr.isNotBlank(),
-                            modifier = Modifier.weight(0.8f)
-                        ) { Text("Attack") }
+            // 3. nRF24 (NRF24.cpp) — shown only when External nRF24 Module is enabled
+            if (externalNrf24Enabled) {
+                item {
+                    BruceSectionCard(
+                        title = "nRF24 2.4GHz (NRF24)",
+                        subtitle = "Info, Spectrum, MouseJack, Jammer, Sniff & Attack"
+                    ) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(onClick = { viewModel.nrfInfo() }, enabled = !isBusy, modifier = Modifier.weight(1f)) { Text("Info") }
+                            OutlinedButton(onClick = { viewModel.nrfSpectrum() }, enabled = !isBusy, modifier = Modifier.weight(1f)) { Text("Spectrum") }
+                            Button(onClick = { viewModel.nrfMouseJack() }, enabled = !isBusy, modifier = Modifier.weight(1f)) { Text("MouseJack") }
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedTextField(
+                                value = nrfChannel,
+                                onValueChange = { nrfChannel = it.filter(Char::isDigit) },
+                                label = { Text("Ch (0-125)") },
+                                singleLine = true,
+                                modifier = Modifier.weight(0.8f)
+                            )
+                            OutlinedButton(
+                                onClick = { viewModel.nrfSniff(nrfChannel.toIntOrNull()) },
+                                enabled = !isBusy,
+                                modifier = Modifier.weight(1f)
+                            ) { Text("Sniff") }
+                            Button(
+                                onClick = { viewModel.nrfJammer() },
+                                enabled = !isBusy,
+                                colors = ButtonDefaults.buttonColors(containerColor = RiskHigh),
+                                modifier = Modifier.weight(1f)
+                            ) { Text("NRF Jammer") }
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedTextField(
+                                value = nrfTargetAddr,
+                                onValueChange = { nrfTargetAddr = it },
+                                label = { Text("Target Address (Hex)") },
+                                singleLine = true,
+                                modifier = Modifier.weight(1.3f)
+                            )
+                            Button(
+                                onClick = { viewModel.nrfAttack(nrfTargetAddr) },
+                                enabled = !isBusy && nrfTargetAddr.isNotBlank(),
+                                modifier = Modifier.weight(0.8f)
+                            ) { Text("Attack") }
+                        }
                     }
                 }
             }

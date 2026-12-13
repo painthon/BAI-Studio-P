@@ -7,9 +7,9 @@
  ╚═════╝ ╚═╝  ╚═╝╚═╝      ╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝ 
 ```
 
-# BAI-Studio — AI Command Center for LilyGO T-Embed CC1101 Plus
+# BAI-Studio — Android Companion for LilyGO T-Embed CC1101
 
-Android companion app for controlling a **LilyGO T-Embed CC1101 Plus** running **Bruce Firmware Beta** (`betaRelease` / `dev`) over Bluetooth LE, Wi-Fi, or USB-C OTG — using **hands-free voice (`/voice`)**, natural-language chat, or dedicated hardware attack & recon screens.
+Android companion app for controlling a **LilyGO T-Embed CC1101** running **Bruce Firmware Beta** (`betaRelease` / `dev`) over Bluetooth, Wi-Fi, or a USB-C cable — using **hands-free voice (`/voice`)**, plain-English chat, or dedicated hardware control screens.
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://developer.android.com)
@@ -28,13 +28,13 @@ Android companion app for controlling a **LilyGO T-Embed CC1101 Plus** running *
 
 ## Overview
 
-The LilyGO T-Embed CC1101 Plus running Bruce Firmware Beta packs an ESP32-S3, CC1101 Sub-GHz transceiver, nRF24L01+, PN532 NFC/RFID interface, 38 kHz IR blaster, microphone/speaker, and 8-LED WS2812 ring into one handheld tool. **BAI-Studio** gives you a clean mobile touchscreen cockpit and optional AI assistant over BLE, Wi-Fi (`192.168.4.1` / `bruce.local`), or USB-C OTG:
+The LilyGO T-Embed CC1101 running Bruce Firmware Beta combines several radios and tools in one handheld device: a Sub-GHz radio (for 300–928 MHz remotes and gates), a smart-card reader (`NFC` / `RFID`), an infrared (`IR`) blaster, a microphone/speaker, and an 8-LED ring (plus optional external `nRF24` support via **Settings -> External nRF24 Module**). **BAI-Studio** gives you a clean phone touchscreen cockpit and optional AI assistant over Bluetooth, Wi-Fi (`192.168.4.1` or `bruce.local`), or a USB-C cable:
 
-- **Direct Bruce Beta Hardware Tabs** — Dedicated touch panels for **Wi-Fi Attacks** (Karma, Deauth, Handshake, Beacon SPAM, Evil Portal, Sniffer, ARP, NetCut, WiFite), **BLE Attacks** (BLE Spam, BLE Suite HID Exploits, BadBLE, iBeacon), **RFID & NFC** (`rfid` CLI, NDEF, EMV, 125 kHz, Chameleon), and **All Tools** (Infrared, Sub-GHz RF, nRF24, FM, BadUSB DuckyScript v3, Wire Tools, GPS Wardriving, BruceJS).
-- **Full Hands-Free Voice Control (`/voice`) & Natural-Language AI** — Perform **any** operation by voice—run Wi-Fi, BLE, RFID/NFC, IR, Sub-GHz, or BadUSB commands, inspect `/sdcard/` files, check device telemetry, identify an FCC ID, synthesize signals, or build payloads—via continuous hands-free `/voice`, text chat, or camera photo.
-- **Offline-First & Private** — Works 100% offline for direct hardware control, searchable in-app manuals, and local loopback LLMs (`OlliteRT`, `Ollama`, `llama.cpp`), or connects to any HTTPS OpenAI-compatible API with AES-256-GCM encrypted keys.
-- **Exact State Preservation & Biometric Lock** — Zero-timeout biometric lock with `FLAG_SECURE` recents shielding that keeps your active page, scroll position, and typed configurations intact when returning from the background.
-- **Safety-First Risk Engine** — Every AI action is risk-classified (`Low`, `Medium`, `High`, `Blocked`) with inline file diffs, hold-to-confirm gates, optional physical rotary-button confirmation (`IO0`), and a local Room audit log.
+- **Direct Bruce Beta Hardware Tabs** — Touch panels for **Wi-Fi Attacks** (Karma, Deauth, Handshake capture, Beacon Spam, Evil Portal, Packet Sniffer, NetCut, WiFite), **Bluetooth Attacks** (Advertising Spam, Keyboard/HID Exploits, BadBLE, iBeacon), **RFID & NFC** (card read, write, clone, emulate, NDEF, bank card info, 125 kHz, Chameleon), and **All Tools** (Infrared, Sub-GHz radio, nRF24, FM radio, BadUSB scripts, Wire tools, GPS wardriving, BruceJS).
+- **Hands-Free Voice (`/voice`) & Plain-English AI** — Run **any** hardware or file action by voice or text chat: inspect SD card files, check battery telemetry, identify an FCC label from a photo, synthesize signals, or build payloads.
+- **Offline-First & Private** — Works 100% offline for direct hardware control, searchable in-app manuals, and local on-device/termux AI models (`OlliteRT`, `Ollama`, `llama.cpp`), or connects to any HTTPS OpenAI-compatible server with encrypted API keys.
+- **Exact State Preservation & Biometric Lock** — Instant fingerprint/PIN lock when switching apps (with screen preview hiding in recent apps) while keeping your active tab, scroll position, and typed inputs intact.
+- **Safety-First Risk Engine** — Every AI action is graded (`Low`, `Medium`, `High`, `Blocked`) with file-change previews, hold-to-confirm gates, optional physical button confirmation on the T-Embed, and a searchable local Audit log.
 
 ---
 
@@ -44,7 +44,7 @@ The LilyGO T-Embed CC1101 Plus running Bruce Firmware Beta packs an ESP32-S3, CC
 
 | Item | Notes |
 | :--- | :--- |
-| **Hardware** | LilyGO T-Embed CC1101 Plus (or standard T-Embed) running **Bruce Firmware Beta** (`betaRelease` / `dev`) |
+| **Hardware** | LilyGO T-Embed CC1101 (or standard T-Embed) running **Bruce Firmware Beta** (`betaRelease` / `dev`) |
 | **Android Phone** | Android 8.0+ (API 26+), Bluetooth LE, Wi-Fi, optional USB-C OTG cable for direct flashing/serial |
 | **AI Backend** | *Optional for manual tabs.* Local Model (`OlliteRT`, `Ollama`, `llama.cpp`) or any HTTPS OpenAI-compatible API |
 
@@ -73,6 +73,24 @@ Or open the folder in **Android Studio** (JDK 17+, Android SDK 35) and press **R
 
 - Open **Settings -> AI Provider** to pick **Local Model** (`http://127.0.0.1:8000/v1` or `:11434/v1`) or **OpenAI-Compatible API** (`https://.../v1` + API key).
 - Open **Docs & Manual** from the top command palette anytime for the built-in **searchable offline User Guide** and 23 official Bruce Wiki manuals with offline Read Aloud.
+
+---
+
+## Where Everything Lives (Navigation Map)
+
+Every feature in the app is directly visible from the **Top Bar**, **Bottom Dock**, or **Top Tabs** (no hidden menus required):
+
+- **Bottom Dock (4 Core Pillars)**:
+  - **Chat** — Top tabs switch between **Chat** (AI assistant & `/voice`) and **Audit** (command & approval history).
+  - **Studio** — 12-tab hardware & signal workbench (`Forge`, `Wireless`, `Wi-Fi Atks`, `BLE Atks`, `RFID/NFC`, `All Tools`, `Oracle`, `Arsenal`, `Payloads`, `Tracker`, `Challenges`, `Buttons`).
+  - **Device** — Top tabs switch between **Link** (Bluetooth/Wi-Fi/USB connection & firmware flasher) and **Files** (SD card explorer).
+  - **Settings** — AI provider setup, themes, risk rules, and biometric lock.
+- **Top Bar (Always Visible)**:
+  - **Docs** — Searchable in-app User Guide and 23 offline Bruce Wiki manuals with Read Aloud.
+  - **Dojo** — 20-tier offline radio & hardware training challenges.
+  - **Coach** — Guided AI mentor with 6 coaching modes and `/voice`.
+  - **Map** — MindMap & Markdown outliner.
+  - **Menu (Grid Icon)** & **Theme** — Quick-jump Command Palette to any screen, and instant theme switcher.
 
 ---
 

@@ -93,6 +93,19 @@ class SettingsStore @Inject constructor(
         }
     }
 
+    // External nRF24L01+ 2.4 GHz module (non-Plus T-Embed CC1101 has no onboard nRF24)
+    private val EXTERNAL_NRF24_ENABLED = booleanPreferencesKey("external_nrf24_enabled")
+
+    val externalNrf24Enabled: Flow<Boolean> = context.dataStore.data.map { preferences ->
+        preferences[EXTERNAL_NRF24_ENABLED] ?: false
+    }
+
+    suspend fun setExternalNrf24Enabled(enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[EXTERNAL_NRF24_ENABLED] = enabled
+        }
+    }
+
     // Default project path on Bruce device
     private val DEFAULT_PROJECT_PATH = stringPreferencesKey("default_project_path")
 

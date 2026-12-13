@@ -12,9 +12,9 @@ import kotlinx.serialization.json.contentOrNull
 import java.net.URLEncoder
 
 /**
- * T-Embed Hub - BruceJS App Store & LilyGO T-Embed CC1101 Plus Online Sources.
+ * T-Embed Hub - BruceJS App Store & LilyGO T-Embed CC1101 Online Sources.
  *
- * Syncs T-Embed CC1101 Plus compatible BruceJS apps and 320x170 UI themes from the official
+ * Syncs T-Embed CC1101 compatible BruceJS apps and 320x170 UI themes from the official
  * BruceDevices/App-Store-Data feed (`releases/category-all.json`), and organizes verified
  * firmware, hardware, RF, IR, BadUSB, Evil Portal, NFC, and documentation repositories.
  */
@@ -41,7 +41,7 @@ data class FapApp(
     val rating: Float = 0f,
     val updatedAt: Long = 0,
     val sdkVersion: String = "BruceJS",
-    val targetFirmware: String = "Bruce (T-Embed CC1101 Plus)",
+    val targetFirmware: String = "Bruce (T-Embed CC1101)",
     val isInstalled: Boolean = false,
     val installedVersion: String? = null,
     val installPathHint: String? = null,
@@ -223,7 +223,7 @@ object BruceAppStoreFeed {
     )
 
     /**
-     * Checks whether a Bruce App Store entry supports LilyGO T-Embed CC1101 Plus (320x170 ST7789).
+     * Checks whether a Bruce App Store entry supports LilyGO T-Embed CC1101 (320x170 ST7789).
      */
     fun isCompatibleWithTEmbedCC1101(
         supportedDevices: JsonElement?,
@@ -254,7 +254,7 @@ object BruceAppStoreFeed {
 
     /**
      * Parses `releases/category-all.json` from `BruceDevices/App-Store-Data` into
-     * T-Embed CC1101 Plus compatible [FapApp] models with commit-pinned raw file URLs.
+     * T-Embed CC1101 compatible [FapApp] models with commit-pinned raw file URLs.
      */
     fun parseCategoryAllJson(jsonText: String): List<FapApp> {
         val root = BaiJson.default.parseToJsonElement(jsonText) as? JsonObject ?: return emptyList()
@@ -360,7 +360,7 @@ object BruceAppStoreFeed {
                         iconUrl = iconUrl,
                         updatedAt = lastUpdatedSec * 1000L,
                         sdkVersion = if (primaryFile.relativePath.endsWith(".bin", ignoreCase = true)) "ESP32-S3 Binary" else if (isTheme) "Bruce Theme" else "MicroQuickJS",
-                        targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+                        targetFirmware = "Bruce (T-Embed CC1101)",
                         installPathHint = pathHint,
                         files = assetFiles,
                         deviceSupport = deviceLabel,
@@ -406,7 +406,7 @@ enum class ResourceGroup(val displayName: String, val sortOrder: Int) {
 }
 
 /**
- * A verified public repository or web tool for LilyGO T-Embed CC1101 Plus / Bruce Firmware.
+ * A verified public repository or web tool for LilyGO T-Embed CC1101 / Bruce Firmware.
  */
 data class FlipperResourceRepo(
     val id: String,
@@ -532,7 +532,7 @@ object GitHubRepoHelper {
 }
 
 /**
- * Curated, verified, non-duplicate directory of online sources for the LilyGO T-Embed CC1101 Plus.
+ * Curated, verified, non-duplicate directory of online sources for the LilyGO T-Embed CC1101.
  */
 object FlipperResourceLibrary {
 
@@ -541,19 +541,19 @@ object FlipperResourceLibrary {
         FlipperResourceRepo(
             id = "bruce_firmware",
             name = "Bruce Firmware (Official)",
-            description = "Primary ESP32-S3 firmware for LilyGO T-Embed CC1101 Plus: CC1101 Sub-GHz, Wi-Fi, BLE, PN532 NFC, IR, BadUSB, nRF24 & MicroQuickJS.",
+            description = "Primary ESP32-S3 firmware for LilyGO T-Embed CC1101: CC1101 Sub-GHz, Wi-Fi, BLE, PN532 NFC, IR, BadUSB, nRF24 & MicroQuickJS.",
             author = "BruceDevices",
             resourceType = FlipperResourceType.FIRMWARE,
             group = ResourceGroup.BRUCE_CORE,
             repoUrl = "https://github.com/BruceDevices/firmware",
             stars = 7250,
-            tags = listOf("T-Embed CC1101 Plus", "ESP32-S3", "CC1101", "PN532", "Wi-Fi", "BLE"),
+            tags = listOf("T-Embed CC1101", "ESP32-S3", "CC1101", "PN532", "Wi-Fi", "BLE"),
             defaultBrowsePath = "sd_files"
         ),
         FlipperResourceRepo(
             id = "bruce_web_flasher",
             name = "Bruce Web Flasher & MyBruce",
-            description = "Official browser-based WebSerial flasher and remote MyBruce dashboard for flashing T-Embed CC1101 Plus over USB.",
+            description = "Official browser-based WebSerial flasher and remote MyBruce dashboard for flashing T-Embed CC1101 over USB.",
             author = "BruceDevices",
             resourceType = FlipperResourceType.FIRMWARE,
             group = ResourceGroup.BRUCE_CORE,
@@ -747,7 +747,7 @@ object FlipperResourceLibrary {
         FlipperResourceRepo(
             id = "nfc_amiibo",
             name = "FlipperAmiibo NFC Collection (PN532)",
-            description = "NTAG215 `.nfc` dump collection usable with the T-Embed CC1101 Plus onboard PN532 13.56MHz RFID/NFC module.",
+            description = "NTAG215 `.nfc` dump collection usable with the T-Embed CC1101 onboard PN532 13.56MHz RFID/NFC module.",
             author = "Gioman101",
             resourceType = FlipperResourceType.NFC_FILES,
             group = ResourceGroup.SIGNALS_AND_PAYLOADS,
@@ -758,7 +758,7 @@ object FlipperResourceLibrary {
         FlipperResourceRepo(
             id = "music_rtttl",
             name = "RTTTL Music Collection",
-            description = "RTTTL melody files playable via Bruce's audio / buzzer output on the T-Embed CC1101 Plus.",
+            description = "RTTTL melody files playable via Bruce's audio / buzzer output on the T-Embed CC1101.",
             author = "neverfa11ing",
             resourceType = FlipperResourceType.MUSIC,
             group = ResourceGroup.SIGNALS_AND_PAYLOADS,
@@ -782,7 +782,7 @@ object FlipperResourceLibrary {
         FlipperResourceRepo(
             id = "bruce_wiki",
             name = "Bruce Wiki & SD Structure Docs",
-            description = "Official documentation covering T-Embed CC1101 Plus setup, SD folder layout, WebUI, BLE API, and MicroQuickJS API.",
+            description = "Official documentation covering T-Embed CC1101 setup, SD folder layout, WebUI, BLE API, and MicroQuickJS API.",
             author = "BruceDevices",
             resourceType = FlipperResourceType.GPIO_TOOLS,
             group = ResourceGroup.HARDWARE_AND_DOCS,
@@ -826,7 +826,7 @@ object FlipperResourceLibrary {
 // ═══════════════════════════════════════════════════════════
 
 /**
- * Curated offline fallback of directly installable BruceJS scripts for LilyGO T-Embed CC1101 Plus.
+ * Curated offline fallback of directly installable BruceJS scripts for LilyGO T-Embed CC1101.
  * Online live catalog feed parser for [BruceAppStoreFeed.CATEGORY_ALL_URL].
  */
 object FapHubCatalog {
@@ -841,7 +841,7 @@ object FapHubCatalog {
             version = "2.2.0",
             downloadUrl = "https://raw.githubusercontent.com/jsauce454/ProtoPirate-Bruce/main/ProtoPirate.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/SubGHz/ProtoPirate.js",
             files = listOf(
                 HubAssetFile(
@@ -861,7 +861,7 @@ object FapHubCatalog {
             version = "1.0.3",
             downloadUrl = "https://raw.githubusercontent.com/BruceDevices/firmware/main/sd_files/interpreter/rf_brute.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/SubGHz/RF Brute Force.js",
             files = listOf(
                 HubAssetFile(
@@ -881,7 +881,7 @@ object FapHubCatalog {
             version = "1.0.3",
             downloadUrl = "https://raw.githubusercontent.com/BruceDevices/firmware/main/sd_files/interpreter/wifi_brute.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/WiFi/WiFi Brute Force.js",
             files = listOf(
                 HubAssetFile(
@@ -901,7 +901,7 @@ object FapHubCatalog {
             version = "1.0.1",
             downloadUrl = "https://raw.githubusercontent.com/BruceDevices/firmware/main/sd_files/interpreter/ir_brute.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/Infrared/IR Brute Force.js",
             files = listOf(
                 HubAssetFile(
@@ -921,7 +921,7 @@ object FapHubCatalog {
             version = "1.0.1",
             downloadUrl = "https://raw.githubusercontent.com/BruceDevices/firmware/main/sd_files/interpreter/ir2keys.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/Infrared/IR2Keyboard.js",
             files = listOf(
                 HubAssetFile(
@@ -941,7 +941,7 @@ object FapHubCatalog {
             version = "1.17.0",
             downloadUrl = "https://raw.githubusercontent.com/SasPes/key-decoding/main/KeyDecoding.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/Tools/Key Decoding.js",
             files = listOf(
                 HubAssetFile(
@@ -961,7 +961,7 @@ object FapHubCatalog {
             version = "1.0.1",
             downloadUrl = "https://raw.githubusercontent.com/emericklaw/Bruce-Device-Info-App/e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7/Device%20Info.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/Tools/Device Info.js",
             files = listOf(
                 HubAssetFile(
@@ -981,7 +981,7 @@ object FapHubCatalog {
             version = "1.1.1",
             downloadUrl = "https://raw.githubusercontent.com/emericklaw/Bruce-Lock-Device-App/fb875da3b0ec47a4d2e726a83a07b818e33a6a8e/Lock%20Device.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/Tools/Lock Device.js",
             files = listOf(
                 HubAssetFile(
@@ -1001,7 +1001,7 @@ object FapHubCatalog {
             version = "1.0.1",
             downloadUrl = "https://raw.githubusercontent.com/BruceDevices/firmware/main/sd_files/interpreter/calculator_t-embed.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/Utilities/Calculator.js",
             files = listOf(
                 HubAssetFile(
@@ -1021,7 +1021,7 @@ object FapHubCatalog {
             version = "1.0.1",
             downloadUrl = "https://raw.githubusercontent.com/BruceDevices/firmware/main/sd_files/interpreter/browser_bruce.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/Utilities/Web Browser.js",
             files = listOf(
                 HubAssetFile(
@@ -1041,7 +1041,7 @@ object FapHubCatalog {
             version = "1.0.0",
             downloadUrl = "https://raw.githubusercontent.com/SasPes/morse-code/main/MorseCode.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/Utilities/Morse Code.js",
             files = listOf(
                 HubAssetFile(
@@ -1061,7 +1061,7 @@ object FapHubCatalog {
             version = "1.0.1",
             downloadUrl = "https://raw.githubusercontent.com/BruceDevices/firmware/main/sd_files/interpreter/dtmf.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/Audio/DTMF Tones.js",
             files = listOf(
                 HubAssetFile(
@@ -1081,7 +1081,7 @@ object FapHubCatalog {
             version = "1.0.1",
             downloadUrl = "https://raw.githubusercontent.com/BruceDevices/firmware/main/sd_files/interpreter/dino_game.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/Games/Dino.js",
             files = listOf(
                 HubAssetFile(
@@ -1101,7 +1101,7 @@ object FapHubCatalog {
             version = "1.14.0",
             downloadUrl = "https://raw.githubusercontent.com/SasPes/magic-8-ball/main/Magic8ball.js",
             sdkVersion = "MicroQuickJS",
-            targetFirmware = "Bruce (T-Embed CC1101 Plus)",
+            targetFirmware = "Bruce (T-Embed CC1101)",
             installPathHint = "/sdcard/BruceJS/Games/Magic 8 Ball.js",
             files = listOf(
                 HubAssetFile(

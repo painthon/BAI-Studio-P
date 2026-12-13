@@ -154,7 +154,7 @@ class PayloadLabViewModel @Inject constructor(
         _badUsbPlatform.value = template.platform
         _generationPhase.value = GenerationPhase.COMPLETE
         _suggestedActions.value = listOf(
-            SuggestedAction("save", "Save to CC1101 Plus", "/sdcard/badusb/${_scriptName.value}.txt", "Deploy template")
+            SuggestedAction("save", "Save to T-Embed CC1101", "/sdcard/badusb/${_scriptName.value}.txt", "Deploy template")
         )
     }
 
@@ -262,7 +262,7 @@ class PayloadLabViewModel @Inject constructor(
     private fun getDefaultBadUsbActions(): List<SuggestedAction> {
         val name = _scriptName.value.ifEmpty { "payload" }
         return listOf(
-            SuggestedAction("save", "Save to CC1101 Plus", "/sdcard/badusb/$name.txt", "Save script to CC1101 Plus"),
+            SuggestedAction("save", "Save to T-Embed CC1101", "/sdcard/badusb/$name.txt", "Save script to T-Embed CC1101"),
             SuggestedAction("run", "Save & Run", "badusb /sdcard/badusb/$name.txt", "Deploy and execute immediately")
         )
     }
@@ -412,7 +412,7 @@ class PayloadLabViewModel @Inject constructor(
     private fun getDefaultPortalActions(): List<SuggestedAction> {
         val name = _portalName.value.ifEmpty { "portal" }
         return listOf(
-            SuggestedAction("save", "Deploy Portal", "/sdcard/portals/$name/index.html", "Save to CC1101 Plus")
+            SuggestedAction("save", "Deploy Portal", "/sdcard/portals/$name/index.html", "Save to T-Embed CC1101")
         )
     }
 

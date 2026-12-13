@@ -42,6 +42,23 @@ fun WirelessOpsScreen(
     val statusBanner by viewModel.statusBanner.collectAsState()
     val errorBanner by viewModel.errorBanner.collectAsState()
     val consoleLogs by viewModel.consoleLogs.collectAsState()
+    val externalNrf24Enabled by viewModel.externalNrf24Enabled.collectAsState()
+
+    val visibleTabs = remember(externalNrf24Enabled) {
+        WirelessOpsViewModel.OpsSubTab.entries.filter {
+            it != WirelessOpsViewModel.OpsSubTab.NRF24 || externalNrf24Enabled
+        }
+    }
+    val effectiveTab = if (selectedTab == WirelessOpsViewModel.OpsSubTab.NRF24 && !externalNrf24Enabled) {
+        WirelessOpsViewModel.OpsSubTab.WIFI
+    } else {
+        selectedTab
+    }
+    LaunchedEffect(externalNrf24Enabled, selectedTab) {
+        if (selectedTab == WirelessOpsViewModel.OpsSubTab.NRF24 && !externalNrf24Enabled) {
+            viewModel.selectTab(WirelessOpsViewModel.OpsSubTab.WIFI)
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -64,7 +81,7 @@ fun WirelessOpsScreen(
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
-                    "T-Embed CC1101 Plus • Live Hardware Control",
+                    "T-Embed CC1101 • Live Hardware Control",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -100,14 +117,14 @@ fun WirelessOpsScreen(
         }
 
         ScrollableTabRow(
-            selectedTabIndex = selectedTab.ordinal,
+            selectedTabIndex = visibleTabs.indexOf(effectiveTab).coerceAtLeast(0),
             edgePadding = 12.dp,
             containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
             contentColor = BaiPrimary
         ) {
-            WirelessOpsViewModel.OpsSubTab.entries.forEach { tab ->
+            visibleTabs.forEach { tab ->
                 Tab(
-                    selected = selectedTab == tab,
+                    selected = effectiveTab == tab,
                     onClick = { viewModel.selectTab(tab) },
                     text = { Text(tab.label, fontWeight = FontWeight.SemiBold) }
                 )
@@ -122,7 +139,7 @@ fun WirelessOpsScreen(
         }
 
         Box(modifier = Modifier.weight(1f)) {
-            when (selectedTab) {
+            when (effectiveTab) {
                 WirelessOpsViewModel.OpsSubTab.WIFI -> WifiPortalSection(
                     networks = wifiNetworks,
                     portalFiles = portalFiles,

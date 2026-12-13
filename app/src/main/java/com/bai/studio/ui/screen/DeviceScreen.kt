@@ -252,7 +252,7 @@ fun DeviceScreen(
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                "Showing CC1101 Plus devices only, including custom device names.",
+                                "Showing CC1101 devices only, including custom device names.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -726,7 +726,7 @@ private fun CommandAutomationStatusCard(
     val (title, detail, tint) = when {
         connectionState !is ConnectionState.Connected -> Triple(
             "Automation Channel",
-            "Connect a CC1101 Plus to check CLI/automation readiness.",
+            "Connect a CC1101 to check CLI/automation readiness.",
             MaterialTheme.colorScheme.onSurfaceVariant
         )
         cliStatus.level == CliCapabilityLevel.READY && cliStatus.supportsCli -> Triple(
@@ -956,7 +956,7 @@ private fun RemoteControlCard(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Direct CC1101 Plus button control over Bruce CLI",
+                        text = "Direct CC1101 button control over Bruce CLI",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1093,7 +1093,7 @@ private fun ScanSection(
             } else {
                 Icon(Icons.Default.BluetoothSearching, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Scan for CC1101 Plus")
+                Text("Scan for CC1101")
             }
         }
 
@@ -1137,7 +1137,7 @@ private fun DeviceListItem(
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_bai_device),
-                    contentDescription = "CC1101 Plus",
+                    contentDescription = "CC1101",
                     tint = Color.Unspecified,
                     modifier = Modifier.size(28.dp)
                 )
@@ -1152,7 +1152,7 @@ private fun DeviceListItem(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = if (device.isConfirmedDevice) "CC1101 Plus signature detected" else "Unverified CC1101 Plus",
+                    text = if (device.isConfirmedDevice) "CC1101 signature detected" else "Unverified CC1101",
                     style = MaterialTheme.typography.labelSmall,
                     color = if (device.isConfirmedDevice) BaiAccent else RiskMedium
                 )

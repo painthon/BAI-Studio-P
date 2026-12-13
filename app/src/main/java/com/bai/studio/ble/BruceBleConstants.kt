@@ -3,7 +3,7 @@ package com.bai.studio.ble
 import java.util.UUID
 
 /**
- * Bruce Firmware & LilyGO T-Embed CC1101 Plus BLE / Hardware Constants.
+ * Bruce Firmware & LilyGO T-Embed CC1101 BLE / Hardware Constants.
  */
 object BruceBleConstants {
 
@@ -40,7 +40,7 @@ object BruceBleConstants {
     )
 
     const val DEFAULT_DEVICE_NAME = "Bruce T-Embed"
-    const val HARDWARE_MODEL_NAME = "LilyGO T-Embed CC1101 Plus (Antenna Version)"
+    const val HARDWARE_MODEL_NAME = "LilyGO T-Embed CC1101"
     const val DEFAULT_STORAGE_ROOT = "/sdcard"
 
     // ESP32-S3 Optimal ATT MTU

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BAI-StudioP</string>
-    <string name="app_description">AI-Driven LilyGO T-Embed CC1101 Plus Control Studio</string>
+    <string name="app_description">AI-Driven LilyGO T-Embed CC1101 Control Studio</string>
 
     <!-- Navigation -->
     <string name="nav_chat">Chat</string>
@@ -11,14 +11,14 @@
     <string name="nav_settings">Settings</string>
 
     <!-- BLE -->
-    <string name="ble_scanning">Scanning for CC1101 Plus devices…</string>
+    <string name="ble_scanning">Scanning for CC1101 devices…</string>
     <string name="ble_connecting">Connecting to %s…</string>
     <string name="ble_connected">Connected to %s</string>
     <string name="ble_disconnected">Disconnected</string>
     <string name="ble_error">Connection error: %s</string>
 
     <!-- Chat -->
-    <string name="chat_hint">Ask BAI-Studio to control your CC1101 Plus…</string>
+    <string name="chat_hint">Ask BAI-Studio to control your CC1101…</string>
     <string name="chat_send">Send</string>
     <string name="chat_thinking">Thinking…</string>
 
@@ -52,12 +52,12 @@
     <string name="device_firmware">Firmware: %s</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_ble">CC1101 Plus Connection</string>
-    <string name="notification_channel_ble_desc">Shows CC1101 Plus connection status</string>
-    <string name="notification_connected">Connected to CC1101 Plus</string>
+    <string name="notification_channel_ble">CC1101 Connection</string>
+    <string name="notification_channel_ble_desc">Shows CC1101 connection status</string>
+    <string name="notification_connected">Connected to CC1101</string>
 
     <!-- Errors -->
-    <string name="error_no_device">No CC1101 Plus device found</string>
+    <string name="error_no_device">No CC1101 device found</string>
     <string name="error_ble_disabled">Bluetooth is disabled</string>
     <string name="error_api_key">AI API key not configured</string>
     <string name="error_command_failed">Command failed: %s</string>

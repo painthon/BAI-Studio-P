@@ -1,6 +1,7 @@
 package com.bai.studio.domain.model
 
 import com.bai.studio.ai.SecurityHttpExtensions
+import okhttp3.ConnectionSpec
 import okhttp3.Dns
 import okhttp3.OkHttpClient
 import okhttp3.ResponseBody
@@ -49,7 +50,8 @@ object BaiHttp {
         followRedirects: Boolean = false,
         followSslRedirects: Boolean = false,
         retryOnConnectionFailure: Boolean = true,
-        enforcePublicDns: Boolean = false
+        enforcePublicDns: Boolean = false,
+        allowCleartext: Boolean = false
     ): OkHttpClient = baseClient.newBuilder()
         .connectTimeout(connectTimeoutSec, TimeUnit.SECONDS)
         .readTimeout(readTimeoutSec, TimeUnit.SECONDS)
@@ -58,6 +60,9 @@ object BaiHttp {
         .followSslRedirects(followSslRedirects)
         .retryOnConnectionFailure(retryOnConnectionFailure)
         .apply {
+            if (!allowCleartext) {
+                connectionSpecs(listOf(ConnectionSpec.MODERN_TLS, ConnectionSpec.COMPATIBLE_TLS))
+            }
             if (enforcePublicDns) {
                 dns(publicOnlyDns)
             }

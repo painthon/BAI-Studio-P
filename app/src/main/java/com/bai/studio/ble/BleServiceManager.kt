@@ -252,7 +252,7 @@ class BleServiceManager @Inject constructor(
         val service = awaitConnectedService() ?: return CliCapabilityStatus(
             level = CliCapabilityLevel.UNAVAILABLE,
             checkedAtMs = System.currentTimeMillis(),
-            details = "CC1101 Plus is not connected"
+            details = "CC1101 is not connected"
         )
         return service.probeCliCapability(force)
     }

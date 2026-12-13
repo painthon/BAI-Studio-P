@@ -57,6 +57,8 @@ import com.bai.studio.ui.components.BaiExecutiveTopBar
 import com.bai.studio.ui.components.BaiNavItem
 import com.bai.studio.ui.components.IntelligentCoachSheet
 import com.bai.studio.ui.components.MindMapStudioDialog
+import com.bai.studio.ui.designsystem.BaiSegmentedItem
+import com.bai.studio.ui.designsystem.BaiSegmentedTabBar
 import com.bai.studio.ui.screen.*
 import com.bai.studio.ui.viewmodel.IntelligentCoachViewModel
 import com.bai.studio.ui.theme.BaiBackdropBrush
@@ -421,7 +423,7 @@ sealed class Screen(
     object Files : Screen("files", "Files", Icons.Filled.Folder, Icons.Outlined.Folder)
     object Audit : Screen("audit", "Audit", Icons.Filled.History, Icons.Outlined.History)
     object Device : Screen("device", "Device", Icons.Filled.Devices, Icons.Outlined.Devices)
-    object Settings : Screen("settings", "Settings", Icons.Filled.Tune, Icons.Outlined.Tune)
+    object Settings : Screen("settings", "Settings", Icons.Filled.Settings, Icons.Outlined.Settings)
     object Docs : Screen("bruce_docs", "Docs", Icons.AutoMirrored.Filled.MenuBook, Icons.AutoMirrored.Outlined.MenuBook)
     object Dojo : Screen("bruce_dojo", "Dojo", Icons.Filled.FitnessCenter, Icons.Outlined.FitnessCenter)
 }
@@ -514,23 +516,27 @@ fun BaiStudioApp(
             modifier = Modifier.imePadding(),
             containerColor = Color.Transparent,
             topBar = {
-                if (uiMode == BaiUiMode.EXECUTIVE_COMMAND) {
-                    BaiExecutiveTopBar(
-                        appTitle = "BAI-StudioP",
-                        activeRouteTitle = activeTitle,
-                        preset = preset,
-                        onOpenCoach = {
-                            coachViewModel.focusTopic(TacticalTopic.fromRoute(currentRoute), activeRouteTitle = activeTitle)
-                            showCoachSheet = true
-                        },
-                        onOpenDocs = {
-                            activeDocsTopic = TacticalTopic.fromRoute(currentRoute)
-                            navigateTopLevel(Screen.Docs.route)
-                        },
-                        onOpenCommandPalette = { showCommandPalette = true },
-                        onCycleTheme = onCycleTheme
-                    )
-                }
+                BaiExecutiveTopBar(
+                    appTitle = "BAI-StudioP",
+                    activeRouteTitle = activeTitle,
+                    preset = preset,
+                    activeRoute = currentRoute,
+                    onOpenCoach = {
+                        coachViewModel.focusTopic(TacticalTopic.fromRoute(currentRoute), activeRouteTitle = activeTitle)
+                        showCoachSheet = true
+                    },
+                    onOpenDocs = {
+                        activeDocsTopic = TacticalTopic.fromRoute(currentRoute)
+                        navigateTopLevel(Screen.Docs.route)
+                    },
+                    onOpenDojo = {
+                        activeDojoTopic = TacticalTopic.fromRoute(currentRoute)
+                        navigateTopLevel(Screen.Dojo.route)
+                    },
+                    onOpenMindMap = { showMindMapDialog = true },
+                    onOpenCommandPalette = { showCommandPalette = true },
+                    onCycleTheme = onCycleTheme
+                )
             },
             bottomBar = {
                 if (uiMode == BaiUiMode.EXECUTIVE_COMMAND) {
@@ -580,11 +586,31 @@ fun BaiStudioApp(
                 modifier = Modifier.padding(innerPadding)
             ) {
                 composable(Screen.Chat.route) {
-                    ChatScreen(
-                        onNavigateToAudit = {
-                            navController.navigate(Screen.Audit.route)
+                    var chatTab by rememberSaveable { mutableStateOf("chat") }
+                    val chatTabs = remember {
+                        listOf(
+                            BaiSegmentedItem("chat", "Chat", Icons.Default.Forum),
+                            BaiSegmentedItem("audit", "Audit", Icons.Default.History)
+                        )
+                    }
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        Box(modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
+                            BaiSegmentedTabBar(
+                                items = chatTabs,
+                                selected = chatTab,
+                                onSelect = { chatTab = it }
+                            )
                         }
-                    )
+                        Box(modifier = Modifier.weight(1f)) {
+                            if (chatTab == "audit") {
+                                AuditScreen()
+                            } else {
+                                ChatScreen(
+                                    onNavigateToAudit = { chatTab = "audit" }
+                                )
+                            }
+                        }
+                    }
                 }
                 composable(Screen.Alchemy.route) {
                     StudioHostScreen(
@@ -606,11 +632,31 @@ fun BaiStudioApp(
                     AuditScreen()
                 }
                 composable(Screen.Device.route) {
-                    DeviceScreen(
-                        onNavigateToFiles = {
-                            navController.navigate(Screen.Files.route)
+                    var deviceTab by rememberSaveable { mutableStateOf("link") }
+                    val deviceTabs = remember {
+                        listOf(
+                            BaiSegmentedItem("link", "Link", Icons.Default.Link),
+                            BaiSegmentedItem("files", "Files", Icons.Default.Folder)
+                        )
+                    }
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        Box(modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
+                            BaiSegmentedTabBar(
+                                items = deviceTabs,
+                                selected = deviceTab,
+                                onSelect = { deviceTab = it }
+                            )
                         }
-                    )
+                        Box(modifier = Modifier.weight(1f)) {
+                            if (deviceTab == "files") {
+                                FileBrowserScreen()
+                            } else {
+                                DeviceScreen(
+                                    onNavigateToFiles = { deviceTab = "files" }
+                                )
+                            }
+                        }
+                    }
                 }
                 composable(Screen.Settings.route) {
                     SettingsScreen()

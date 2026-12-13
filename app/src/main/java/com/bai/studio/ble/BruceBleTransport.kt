@@ -16,7 +16,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Bruce BLE Transport Implementation for LilyGO T-Embed CC1101 Plus.
+ * Bruce BLE Transport Implementation for LilyGO T-Embed CC1101.
  * Manages GATT lifecycle, MTU autotuning, custom Bruce UUIDs, and structured CLI streaming.
  */
 @Singleton

@@ -14,7 +14,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * High-speed Wi-Fi Transport Client for LilyGO T-Embed CC1101 Plus running Bruce Firmware.
+ * High-speed Wi-Fi Transport Client for LilyGO T-Embed CC1101 running Bruce Firmware.
  * Handles WebSocket streaming and REST file operations when the T-Embed connects to Wi-Fi.
  */
 @Singleton
@@ -25,7 +25,8 @@ class BruceWifiClient @Inject constructor() {
     private val httpClient = com.bai.studio.domain.model.BaiHttp.client(
         connectTimeoutSec = 5,
         readTimeoutSec = 15,
-        writeTimeoutSec = 30
+        writeTimeoutSec = 30,
+        allowCleartext = true
     )
 
     private enum class RestCommandEndpoint {
@@ -37,7 +38,8 @@ class BruceWifiClient @Inject constructor() {
     private val longTimeoutClient = com.bai.studio.domain.model.BaiHttp.client(
         connectTimeoutSec = 5,
         readTimeoutSec = 60,
-        writeTimeoutSec = 30
+        writeTimeoutSec = 30,
+        allowCleartext = true
     )
 
     private var webSocket: WebSocket? = null

@@ -2,7 +2,7 @@
 
 > **Navigation**: [Documentation Hub](README.md) • **User Guide & Manual** • [Capabilities Reference](CAPABILITIES.md) • [System Architecture](architecture.md) • [AI Router](AI_ROUTER.md)
 
-**BAI-Studio** turns your Android phone into a touch-driven hardware cockpit and optional AI assistant for the **LilyGO T-Embed CC1101 Plus** running **Bruce Firmware Beta** (`betaRelease` / `dev`).
+**BAI-Studio** turns your Android phone into a touch-driven hardware cockpit and optional AI assistant for the **LilyGO T-Embed CC1101** running **Bruce Firmware Beta** (`betaRelease` / `dev`).
 
 ---
 
@@ -29,7 +29,7 @@
 
 ### What You Need
 - **Android 8.0+** phone or tablet.
-- **LilyGO T-Embed CC1101 Plus** (or standard T-Embed) running **Bruce Firmware Beta** (`betaRelease`).
+- **LilyGO T-Embed CC1101** (or standard T-Embed) running **Bruce Firmware Beta** (`betaRelease`).
 - *(Optional)* **USB-C OTG data cable** for direct firmware flashing or high-speed USB serial.
 - *(Optional)* **AI Backend** if you want natural-language chat or Oracle AI reports:
   - **Local (100% Offline)**: `OlliteRT` (`http://127.0.0.1:8000/v1`), `Ollama` (`http://127.0.0.1:11434/v1`), or `llama.cpp` (`http://127.0.0.1:8080/v1`).
@@ -110,7 +110,7 @@ Tap **Studio** in the bottom bar and swipe across the top tab strip to access de
 ### 4.4 All Tools (`IR`, `Sub-GHz`, `nRF24`, `FM`, `HID`, `Wire`, `GPS`, `BruceJS`)
 - **Infrared**: **TV-B-Gone**, **IR Read** (`ir rx`), **IR Jammer** (carrier kHz), and **IR TX** from `/sdcard/ir/`.
 - **Sub-GHz RF**: **Scan/Copy** (`rf scan`), **ProtoPirate**, **Record RAW** (`rf rx`), **Spectrum**, **RSSI Spec**, **SquareWave**, **Spectrogram**, **Listen**, **Bruteforce**, **RF Jammer** (MHz), and **Selftest**.
-- **nRF24 2.4GHz**: **Info**, **Spectrum**, **MouseJack**, **Sniff** (channel `0–125`), **NRF Jammer**, and **Attack** (target hex address).
+- **nRF24 2.4GHz** *(enable **Settings -> External nRF24 Module** for DIY/Plus hardware)*: **Info**, **Spectrum**, **MouseJack**, **Sniff** (channel `0–125`), **NRF Jammer**, and **Attack** (target hex address).
 - **FM Radio**: **Brdcast Std**, **Brdcast Rsvd**, **Stop**, **FM Spectrum**, and **Hijack TA**.
 - **BadUSB, HID & Others**: **BadUSB** (`badusb run_from_file`), **USB Keybd**, **Clicker**, **USB U2F**, **iButton**, **Mic Spec**, **Mic Rec**, **Megalodon**, and **QR Codes**.
 - **Wire Tools, GPS & BruceJS**: **UART**, **I2C**, **SPI**, **JTAG**, **Multimeter**, **GPS Track**, **Wardrive WiFi / BLE / Both**, and **Run JS** (`js run_from_file`).
@@ -154,7 +154,7 @@ Tap the **Command Palette** icon in the top bar from any screen to open:
 ## 7. Flashing Bruce Firmware Beta
 
 1. Go to **Device** and scroll to **Bruce Firmware Flasher**.
-2. Choose **T-Embed CC1101 / Plus** or **T-Embed (Standard)**.
+2. Choose **T-Embed CC1101** or **T-Embed (Standard)**.
 3. Tap the **Refresh** icon to fetch the latest `betaRelease` (`dev`) metadata from `BruceDevices/firmware`.
 4. Plug in your T-Embed via USB-C OTG and tap **Flash Now** (or choose **Stage to SD** to copy the `.bin` to `/sdcard/update/`, or **Web Flasher** to open `bruce.computer/flasher`).
 

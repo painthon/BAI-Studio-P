@@ -53,6 +53,7 @@ fun DeviceTrackerScreen(
     val scanStatusMessage by viewModel.scanStatusMessage.collectAsState()
     val selectedDeviceIds by viewModel.selectedDeviceIds.collectAsState()
     val isSelectionMode by viewModel.isSelectionMode.collectAsState()
+    val externalNrf24Enabled by viewModel.externalNrf24Enabled.collectAsState()
 
     var showSortMenu by remember { mutableStateOf(false) }
     var pendingBulkDeleteAll by remember { mutableStateOf<Boolean?>(null) }
@@ -153,14 +154,16 @@ fun DeviceTrackerScreen(
                     }
                 }
                 item {
-                    val scanOptions = listOf(
-                        Triple("T-Embed Wi-Fi", Icons.Default.Wifi) { viewModel.scanHardwareWifiNow() },
-                        Triple("T-Embed BLE", Icons.Default.Bluetooth) { viewModel.scanHardwareBleNow() },
-                        Triple("Sub-GHz", Icons.Default.Sensors) { viewModel.scanSubGhzNow() },
-                        Triple("nRF24", Icons.Default.GraphicEq) { viewModel.scanNrf24Now() },
-                        Triple("NFC", Icons.Default.Nfc) { viewModel.scanNfcNow() },
-                        Triple("RFID", Icons.Default.Contactless) { viewModel.scanRfidNow() }
-                    )
+                    val scanOptions = buildList {
+                        add(Triple("T-Embed Wi-Fi", Icons.Default.Wifi) { viewModel.scanHardwareWifiNow() })
+                        add(Triple("T-Embed BLE", Icons.Default.Bluetooth) { viewModel.scanHardwareBleNow() })
+                        add(Triple("Sub-GHz", Icons.Default.Sensors) { viewModel.scanSubGhzNow() })
+                        if (externalNrf24Enabled) {
+                            add(Triple("nRF24", Icons.Default.GraphicEq) { viewModel.scanNrf24Now() })
+                        }
+                        add(Triple("NFC", Icons.Default.Nfc) { viewModel.scanNfcNow() })
+                        add(Triple("RFID", Icons.Default.Contactless) { viewModel.scanRfidNow() })
+                    }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         scanOptions.forEach { (label, icon, action) ->
                             val isThisActive = activeRadioScan == label

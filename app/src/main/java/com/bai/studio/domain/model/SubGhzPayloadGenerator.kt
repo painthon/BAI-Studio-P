@@ -1,7 +1,7 @@
 package com.bai.studio.domain.model
 
 /**
- * Deterministic Sub-GHz payload synthesizer targeting LilyGO T-Embed CC1101 Plus (Bruce Firmware).
+ * Deterministic Sub-GHz payload synthesizer targeting LilyGO T-Embed CC1101 (Bruce Firmware).
  *
  * Generates compact Flipper/Bruce `.sub` files using:
  * - FKM De Bruijn sequences to sweep fixed-code OOK keyspaces without inter-frame gaps

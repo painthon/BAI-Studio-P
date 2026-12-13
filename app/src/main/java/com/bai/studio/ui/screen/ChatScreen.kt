@@ -1152,7 +1152,7 @@ private fun LoadingIndicator(progress: AgentProgress?) {
     val label = progress?.detail ?: when (progress?.stage) {
         AgentProgressStage.MODEL_REQUEST -> "Contacting model..."
         AgentProgressStage.TOOL_PLANNED -> "Preparing tool execution..."
-        AgentProgressStage.TOOL_EXECUTING -> "Sending command to CC1101 Plus..."
+        AgentProgressStage.TOOL_EXECUTING -> "Sending command to CC1101..."
         AgentProgressStage.TOOL_COMPLETED -> "Command finished. Summarizing..."
         AgentProgressStage.WAITING_APPROVAL -> "Waiting for your approval..."
         null -> "Thinking..."

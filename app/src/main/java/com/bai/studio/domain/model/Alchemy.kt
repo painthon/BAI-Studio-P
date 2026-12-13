@@ -5,7 +5,7 @@ import kotlin.random.Random
 /**
  * Alchemy Lab — AI Forge + Loot System
  *
- * Your CC1101 Plus is a digital familiar. Every signal you capture, every tag you clone,
+ * Your CC1101 is a digital familiar. Every signal you capture, every tag you clone,
  * every remote you learn becomes loot in your inventory. The Alchemy Lab is your forge —
  * where you use AI to craft new payloads, upgrade existing ones, and manage your collection.
  */
@@ -32,7 +32,7 @@ data class ForgeBlueprint(
 
 enum class ForgeStatus {
     BLUEPRINT,      // AI generated, not yet forged
-    FORGING,        // Being written to CC1101 Plus
+    FORGING,        // Being written to CC1101
     FORGED,         // Successfully deployed
     FAILED          // Failed to deploy
 }
@@ -62,7 +62,7 @@ enum class BlueprintFieldType {
 // ═══════════════════════════════════════════════════════════
 
 /**
- * All payload types the CC1101 Plus supports
+ * All payload types the CC1101 supports
  */
 enum class PayloadType(
     val displayName: String,
@@ -85,7 +85,7 @@ enum class PayloadType(
 // ═══════════════════════════════════════════════════════════
 
 /**
- * A collectible loot card representing a file on the CC1101 Plus
+ * A collectible loot card representing a file on the CC1101
  */
 data class LootCard(
     val id: String = java.util.UUID.randomUUID().toString(),

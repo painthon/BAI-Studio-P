@@ -17,7 +17,7 @@ import javax.inject.Singleton
  * BaiToolExecutor - Function Calling for Payload Execution
  *
  * Provides the execution layer for AI-generated payloads:
- * - Save files to LilyGO T-Embed CC1101 Plus
+ * - Save files to LilyGO T-Embed CC1101
  * - Execute device CLI commands
  * - Trigger web searches
  * - Initiate hardware functions (IR, BLE, Sub-GHz)
@@ -34,7 +34,7 @@ class BaiToolExecutor @Inject constructor(
     // ============================================================
 
     /**
-     * Save a payload file to LilyGO T-Embed CC1101 Plus
+     * Save a payload file to LilyGO T-Embed CC1101
      */
     suspend fun savePayload(
         path: String,
@@ -146,7 +146,7 @@ class BaiToolExecutor @Inject constructor(
             } else {
                 ToolResult.Error(
                     result.exceptionOrNull()?.message
-                        ?: "Command failed: $validCommand (connect CC1101 Plus via Wi-Fi or BLE and retry)"
+                        ?: "Command failed: $validCommand (connect CC1101 via Wi-Fi or BLE and retry)"
                 )
             }
         } catch (e: Exception) {
@@ -441,19 +441,19 @@ class BaiToolExecutor @Inject constructor(
             )
             PayloadType.UNKNOWN -> listOf(
                 SearchSuggestion(
-                    label = "CC1101 Plus / Bruce file formats",
+                    label = "CC1101 / Bruce file formats",
                     query = "bruce firmware cc1101 supported file formats"
                 ),
                 SearchSuggestion(
-                    label = "CC1101 Plus / Bruce payloads",
+                    label = "CC1101 / Bruce payloads",
                     query = "bruce firmware payloads github $context"
                 ),
                 SearchSuggestion(
-                    label = "CC1101 Plus guides",
+                    label = "CC1101 guides",
                     query = "t-embed cc1101 plus bruce firmware guide"
                 ),
                 SearchSuggestion(
-                    label = "CC1101 Plus community",
+                    label = "CC1101 community",
                     query = "bruce firmware cc1101 plus community resources"
                 )
             )

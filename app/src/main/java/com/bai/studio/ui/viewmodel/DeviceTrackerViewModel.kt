@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.bai.studio.ble.AndroidWifiScanner
 import com.bai.studio.ble.BleServiceManager
 import com.bai.studio.ble.BruceProtocol
+import com.bai.studio.data.SettingsStore
 import com.bai.studio.data.db.*
 import com.bai.studio.data.repository.DeviceRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -22,8 +23,12 @@ class DeviceTrackerViewModel @Inject constructor(
     private val repository: DeviceRepository,
     private val bruceProtocol: BruceProtocol,
     private val bleServiceManager: BleServiceManager,
-    private val androidWifiScanner: AndroidWifiScanner
+    private val androidWifiScanner: AndroidWifiScanner,
+    settingsStore: SettingsStore
 ) : ViewModel() {
+
+    val externalNrf24Enabled: StateFlow<Boolean> = settingsStore.externalNrf24Enabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     // Filter state
     private val _searchQuery = MutableStateFlow("")

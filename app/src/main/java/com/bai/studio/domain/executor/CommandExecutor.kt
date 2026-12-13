@@ -1213,7 +1213,7 @@ class CommandExecutor @Inject constructor(
         }
 
         val content = buildString {
-            appendLine("T-Embed CC1101 Plus / Bruce Resource Sources${if (query.isNotEmpty()) " matching \"$query\"" else ""}:")
+            appendLine("T-Embed CC1101 / Bruce Resource Sources${if (query.isNotEmpty()) " matching \"$query\"" else ""}:")
             repos.take(15).forEachIndexed { index, repo ->
                 val starsLabel = if (repo.stars > 0) ", ${repo.stars} stars" else ""
                 appendLine("${index + 1}. [${repo.id}] ${repo.name} by ${repo.author} (${repo.group.displayName}, ${repo.resourceType.name.lowercase()}$starsLabel)")
@@ -1265,7 +1265,7 @@ class CommandExecutor @Inject constructor(
         val content = buildString {
             appendLine("Repository: ${repo.name} by ${repo.author}")
             appendLine("Path: /${effectiveSubPath.ifEmpty { "(root)" }}")
-            appendLine("CC1101 Plus / Bruce target: ${repo.resourceType.flipperDir}")
+            appendLine("CC1101 / Bruce target: ${repo.resourceType.flipperDir}")
             appendLine("---")
 
             val entries = GitHubRepoHelper.parseContentsJson(json)

@@ -706,7 +706,7 @@ class BaiBleService : Service() {
         val attachedDevices = manager.deviceList.values.toList()
         if (attachedDevices.isEmpty()) {
             _connectionState.value = ConnectionState.Error(
-                "No USB device detected. Use OTG, ensure CC1101 Plus is powered, and reconnect cable."
+                "No USB device detected. Use OTG, ensure T-Embed CC1101 is powered, and reconnect cable."
             )
             updateNotification()
             return false
@@ -715,7 +715,7 @@ class BaiBleService : Service() {
         val driver = resolveUsbSerialDriver(manager, preferredDevice)
         if (driver == null) {
             _connectionState.value = ConnectionState.Error(
-                "No compatible CC1101 Plus USB serial endpoint found. " +
+                "No compatible T-Embed CC1101 USB serial endpoint found. " +
                         "Attached: ${describeUsbDeviceList(attachedDevices)}"
             )
             updateNotification()

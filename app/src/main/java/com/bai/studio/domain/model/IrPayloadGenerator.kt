@@ -2,7 +2,7 @@ package com.bai.studio.domain.model
 
 /**
  * Deterministic Infrared (.ir) Universal Power & Mute Sweep Generator
- * targeting LilyGO T-Embed CC1101 Plus (Bruce Firmware 38 kHz IR transmitter).
+ * targeting LilyGO T-Embed CC1101 (Bruce Firmware 38 kHz IR transmitter).
  *
  * Uses Flipper/Bruce multi-signal `.ir` format covering major NEC, NECext, Samsung32,
  * Sony SIRC/SIRC15, Philips RC5, and RC6 consumer/commercial receivers.

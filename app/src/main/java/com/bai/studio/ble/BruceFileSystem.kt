@@ -13,7 +13,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Bruce File System Implementation for LilyGO T-Embed CC1101 Plus.
+ * Bruce File System Implementation for LilyGO T-Embed CC1101.
  * Interacts directly with Bruce Firmware via the BruceTransportMultiplexer.
  * Operates on the /sdcard/ root filesystem.
  */

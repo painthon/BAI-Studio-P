@@ -302,7 +302,7 @@ class DeviceViewModel @Inject constructor(
 
     fun sendRemoteButton(button: DeviceRemoteButton, longPress: Boolean = false) {
         if (!hasActiveTransport()) {
-            _remoteInputStatus.value = "Connect a CC1101 Plus first."
+            _remoteInputStatus.value = "Connect a CC1101 first."
             return
         }
 
@@ -321,7 +321,7 @@ class DeviceViewModel @Inject constructor(
 
     suspend fun sendRemoteButtonAwait(button: DeviceRemoteButton, longPress: Boolean = false): Result<String> {
         if (!hasActiveTransport()) {
-            val error = IllegalStateException("Connect a CC1101 Plus first.")
+            val error = IllegalStateException("Connect a CC1101 first.")
             _remoteInputStatus.value = error.message
             return Result.failure(error)
         }

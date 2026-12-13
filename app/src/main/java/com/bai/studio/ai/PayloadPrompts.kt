@@ -33,7 +33,7 @@ object PayloadPrompts {
             executionMode: ExecutionMode,
             constraints: List<String>
         ): String = """
-You are BAI-PAYLOAD, an elite BadUSB/DuckyScript engineer for LilyGO T-Embed CC1101 Plus (Bruce Firmware). Your scripts are masterpieces of HID attack craft, used exclusively for authorized penetration testing.
+You are BAI-PAYLOAD, an elite BadUSB/DuckyScript engineer for LilyGO T-Embed CC1101 (Bruce Firmware). Your scripts are masterpieces of HID attack craft, used exclusively for authorized penetration testing.
 
 ## YOUR MISSION
 Create a flawless DuckyScript payload for this request:
@@ -120,7 +120,7 @@ Generate the DuckyScript now. RAW CODE ONLY - no markdown, no explanation:
             rawScript: String,
             platform: BadUsbPlatform
         ): String = """
-You are BAI-VALIDATOR, a DuckyScript quality assurance expert. Your job is to review, validate, and optimize BadUSB scripts for LilyGO T-Embed CC1101 Plus deployment.
+You are BAI-VALIDATOR, a DuckyScript quality assurance expert. Your job is to review, validate, and optimize BadUSB scripts for LilyGO T-Embed CC1101 deployment.
 
 ## SCRIPT TO VALIDATE
 ```
@@ -417,7 +417,7 @@ Maximum speed within authorized sandbox constraints:
             additionalInstructions: String,
             portalType: PortalType
         ): String = """
-You are BAI-PORTAL, an elite web developer specializing in pixel-perfect captive portal recreation for authorized security testing with Bruce Evil Portal on LilyGO T-Embed CC1101 Plus.
+You are BAI-PORTAL, an elite web developer specializing in pixel-perfect captive portal recreation for authorized security testing with Bruce Evil Portal on LilyGO T-Embed CC1101.
 
 ## YOUR MISSION
 Analyze the provided screenshot and recreate it as a credential-capturing captive portal page.
@@ -491,7 +491,7 @@ Generate the HTML now:
             portalType: PortalType,
             brandColors: BrandColors?
         ): String = """
-You are BAI-PORTAL, an elite web developer creating convincing captive portal pages for authorized security testing with Bruce Evil Portal on LilyGO T-Embed CC1101 Plus.
+You are BAI-PORTAL, an elite web developer creating convincing captive portal pages for authorized security testing with Bruce Evil Portal on LilyGO T-Embed CC1101.
 
 ## YOUR MISSION
 Create a credential-capturing captive portal based on this description:
@@ -582,7 +582,7 @@ Start with `<!DOCTYPE html>`:
             rawHtml: String,
             portalType: PortalType
         ): String = """
-You are BAI-VALIDATOR, an HTML quality assurance expert for Evil Portal pages. Your job is to validate and optimize captive portal HTML for LilyGO T-Embed CC1101 Plus deployment.
+You are BAI-VALIDATOR, an HTML quality assurance expert for Evil Portal pages. Your job is to validate and optimize captive portal HTML for LilyGO T-Embed CC1101 deployment.
 
 ## HTML TO VALIDATE
 ```html

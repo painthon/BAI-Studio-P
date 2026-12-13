@@ -29,6 +29,7 @@ data class SettingsState(
     val endpointStatusMessage: String? = null,
     val aiMaxIterations: Int = SettingsStore.DEFAULT_AI_MAX_ITERATIONS,
     val autoConnect: Boolean = true,
+    val externalNrf24Enabled: Boolean = false,
     val defaultProjectPath: String = "/sdcard/bai",
     val permissionDuration: Long = Permission.DURATION_15_MINUTES,
     val hapticFeedback: Boolean = true,
@@ -154,6 +155,12 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             settingsStore.allowScreenshots.collect { allowed ->
                 _state.update { it.copy(allowScreenshots = allowed) }
+            }
+        }
+
+        viewModelScope.launch {
+            settingsStore.externalNrf24Enabled.collect { enabled ->
+                _state.update { it.copy(externalNrf24Enabled = enabled) }
             }
         }
 
@@ -334,6 +341,13 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             settingsStore.setAutoConnect(enabled)
             _state.update { it.copy(autoConnect = enabled) }
+        }
+    }
+
+    fun setExternalNrf24Enabled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsStore.setExternalNrf24Enabled(enabled)
+            _state.update { it.copy(externalNrf24Enabled = enabled) }
         }
     }
 

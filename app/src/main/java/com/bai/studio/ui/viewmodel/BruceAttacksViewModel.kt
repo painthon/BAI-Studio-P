@@ -8,6 +8,7 @@ import com.bai.studio.ble.BruceProtocol
 import com.bai.studio.ble.BruceTransportMultiplexer
 import com.bai.studio.ble.DeviceFileSystem
 import com.bai.studio.ble.WiFiNetwork
+import com.bai.studio.data.SettingsStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -25,8 +26,12 @@ import javax.inject.Inject
 class BruceAttacksViewModel @Inject constructor(
     private val bruceProtocol: BruceProtocol,
     private val fileSystem: DeviceFileSystem,
-    transportMultiplexer: BruceTransportMultiplexer
+    transportMultiplexer: BruceTransportMultiplexer,
+    settingsStore: SettingsStore
 ) : ViewModel() {
+
+    val externalNrf24Enabled: StateFlow<Boolean> = settingsStore.externalNrf24Enabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     val activeTransport: StateFlow<ActiveTransport> = transportMultiplexer.activeTransport
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ActiveTransport.NONE)

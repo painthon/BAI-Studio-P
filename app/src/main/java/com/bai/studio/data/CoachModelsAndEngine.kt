@@ -104,7 +104,7 @@ object CoachPlaybookAtlas {
             checklist = listOf(
                 "Confirm target FCC ID or crystal frequency (315 / 433.92 / 868.35 / 915 MHz) before brute-forcing.",
                 "Switch to RAW capture if fixed-code decoders miss; inspect pulses in Signal Arsenal or Spectral Oracle.",
-                "Verify SMA antenna is seated on the CC1101 Plus before any TX or range test."
+                "Confirm Sub-GHz band (315/433/868/915 MHz) and clear line-of-sight on the T-Embed CC1101 before any TX or range test."
             )
         ),
         FieldcraftPlaybookCard(
@@ -350,7 +350,7 @@ class CoachMemoryManager @Inject constructor(
 
     fun buildSystemPrompt(domain: CoachDomain, mode: CoachMode, ctx: CoachContextSnapshot): String {
         return buildString {
-            appendLine("You are BAI-Studio Intelligent Tactical Coach (${domain.label} · ${mode.label} mode) for the LilyGO T-Embed CC1101 Plus running Bruce firmware.")
+            appendLine("You are BAI-Studio Intelligent Tactical Coach (${domain.label} · ${mode.label} mode) for the LilyGO T-Embed CC1101 running Bruce firmware.")
             appendLine("Operate strictly within authorized lab/hardware-ownership scope. Never fabricate hardware telemetry, scan results, or file contents.")
             appendLine("Current App Context: Screen=${ctx.activeRouteTitle}, Transport=${ctx.activeTransport}${ctx.wifiTargetIp?.let { " ($it)" } ?: ""}, AI Provider=${ctx.activeProvider}, CachedCaptures=${ctx.cachedCaptureCount}.")
             appendLine("Mode guidance: ${mode.subtitle}. Keep answers concise, accurate, and actionable for mobile operators.")

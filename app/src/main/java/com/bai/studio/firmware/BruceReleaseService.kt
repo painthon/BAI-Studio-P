@@ -24,9 +24,9 @@ enum class BruceBoardVariant(
     val description: String
 ) {
     T_EMBED_CC1101(
-        displayName = "T-Embed CC1101 / Plus",
+        displayName = "T-Embed CC1101",
         assetName = "Bruce-lilygo-t-embed-cc1101.bin",
-        description = "LilyGO T-Embed CC1101 & CC1101 Plus (ESP32-S3)"
+        description = "LilyGO T-Embed CC1101 (ESP32-S3, Sub-GHz)"
     ),
     T_EMBED(
         displayName = "T-Embed (Standard)",

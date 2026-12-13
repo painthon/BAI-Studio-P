@@ -39,7 +39,7 @@ data class DojoProgressState(
 object BruceDojoCatalog {
     val tiers: List<DojoTier> = listOf(
         DojoTier("tier01", 1, "ISM Band & Antenna Check", TacticalTopic.SUBGHZ, "Novice",
-            "Before transmitting on 433.92 MHz with the CC1101 Plus, what physical check prevents PA mismatch and what modulation do most garage/gate remotes use?",
+            "Before transmitting on 433.92 MHz with the T-Embed CC1101, what check prevents PA mismatch and what modulation do most garage/gate remotes use?",
             "Think SMA antenna + ASK/OOK.",
             listOf(listOf("antenna", "sma"), listOf("ook", "ask")),
             "Always seat the SMA antenna before TX; most simple remotes use ASK/OOK on 315/433.92 MHz."),

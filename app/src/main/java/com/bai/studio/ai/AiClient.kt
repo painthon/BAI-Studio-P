@@ -2,6 +2,7 @@ package com.bai.studio.ai
 
 import android.util.Log
 import com.bai.studio.data.ModelInfo
+import com.bai.studio.data.SettingsStore
 import com.bai.studio.domain.model.*
 import com.bai.studio.security.InputValidator
 import com.bai.studio.security.RateLimiter
@@ -12,6 +13,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -38,6 +40,7 @@ import javax.inject.Singleton
 @Singleton
 class AiClient @Inject constructor(
     private val securePrefs: SecurePreferencesManager,
+    private val settingsStore: SettingsStore,
     private val client: OkHttpClient
 ) {
 
@@ -122,10 +125,11 @@ class AiClient @Inject constructor(
             compactMessages
         }
 
+        val basePrompt = BaiPrompts.systemPrompt(settingsStore.externalNrf24Enabled.first())
         val systemPrompt = if (!systemPromptOverride.isNullOrBlank()) {
-            "$baseSystemPrompt\n\n${systemPromptOverride.trim()}"
+            "$basePrompt\n\n${systemPromptOverride.trim()}"
         } else {
-            baseSystemPrompt
+            basePrompt
         }
 
         val requestMessages = buildList {
@@ -1704,7 +1708,7 @@ class AiClient @Inject constructor(
         val requestMessages = buildList {
             add(LlmMessage.text(
                 role = "system",
-                content = customSystemPrompt ?: baseSystemPrompt
+                content = customSystemPrompt ?: BaiPrompts.systemPrompt(settingsStore.externalNrf24Enabled.first())
             ))
             addAll(sanitizeAndBuildRequestMessages(compactMessages))
         }
@@ -1878,7 +1882,7 @@ class AiClient @Inject constructor(
 
         // Shared vision system prompt used by both image preprocessing and agent-initiated photo capture.
         private const val VISION_SYSTEM_PROMPT =
-            "You are a visual analysis assistant for a CC1101 Plus companion app. " +
+            "You are a visual analysis assistant for a CC1101 companion app. " +
             "Describe what you see in the image in detail. Focus on: brand names, model numbers, " +
             "device types (TV, AC, car, remote control, gate, etc.), any visible text or labels, " +
             "and any details that would help identify the correct IR/RF/NFC protocol or signal. " +
@@ -1888,7 +1892,7 @@ class AiClient @Inject constructor(
             type = "function",
             function = LlmToolFunction(
                 name = "execute_command",
-                description = "Execute a CC1101 Plus action. The 'action' enum lists all supported operations. Use 'args' for action-specific parameters.",
+                description = "Execute a CC1101 action. The 'action' enum lists all supported operations. Use 'args' for action-specific parameters.",
                 parameters = JsonObject(mapOf(
                     "type" to JsonPrimitive("object"),
                     "properties" to JsonObject(mapOf(
@@ -1940,7 +1944,7 @@ class AiClient @Inject constructor(
                                 JsonPrimitive("nrf24_mousejack"),
                                 JsonPrimitive("subghz_bruteforce")
                             )),
-                            "description" to JsonPrimitive("The action to perform on the CC1101 Plus")
+                            "description" to JsonPrimitive("The action to perform on the CC1101")
                         )),
                         "args" to JsonObject(mapOf(
                             "type" to JsonPrimitive("object"),
@@ -1961,7 +1965,7 @@ class AiClient @Inject constructor(
                                 )),
                                 "path" to JsonObject(mapOf(
                                     "type" to JsonPrimitive("string"),
-                                    "description" to JsonPrimitive("File or directory path on CC1101 Plus")
+                                    "description" to JsonPrimitive("File or directory path on CC1101")
                                 )),
                                 "destination_path" to JsonObject(mapOf(
                                     "type" to JsonPrimitive("string"),

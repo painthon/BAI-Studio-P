@@ -1,7 +1,7 @@
 package com.bai.studio.domain.model
 
 /**
- * Physical navigation buttons and rotary encoder inputs for LilyGO T-Embed CC1101 Plus.
+ * Physical navigation buttons and rotary encoder inputs for LilyGO T-Embed CC1101.
  */
 enum class DeviceRemoteButton(
     val label: String

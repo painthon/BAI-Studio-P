@@ -59,12 +59,20 @@ fun AlchemyLabScreen(
         }
     }
 
+    val listState = rememberLazyListState()
+    LaunchedEffect(currentBlueprint) {
+        if (currentBlueprint != null) {
+            listState.animateScrollToItem(2)
+        }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(BaiBackdropBrush)
     ) {
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = 80.dp)
         ) {
@@ -174,7 +182,7 @@ fun AlchemyLabScreen(
                         Spacer(modifier = Modifier.height(16.dp))
                         Text("Vault is empty", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(
-                            "Connect your CC1101 Plus to scan your arsenal,\nor use The Forge to craft new payloads",
+                            "Connect your T-Embed CC1101 to scan your arsenal,\nor use The Forge to craft new payloads",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                             textAlign = TextAlign.Center
@@ -792,7 +800,7 @@ private fun WorkbenchDialog(
                         if (isSaving) CircularProgressIndicator(modifier = Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp)
                         else Icon(Icons.Default.Save, null)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Save to CC1101 Plus")
+                        Text("Save to T-Embed CC1101")
                     }
                 }
             }

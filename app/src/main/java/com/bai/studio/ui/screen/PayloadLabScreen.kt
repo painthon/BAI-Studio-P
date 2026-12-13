@@ -304,7 +304,7 @@ private fun BadUsbTab(viewModel: PayloadLabViewModel) {
                             Icon(Icons.Default.Save, null)
                         }
                         Spacer(Modifier.width(8.dp))
-                        Text("Save to CC1101 Plus")
+                        Text("Save to CC1101")
                     }
                 }
             }
@@ -557,7 +557,7 @@ private fun EvilPortalTab(viewModel: PayloadLabViewModel) {
                             Icon(Icons.Default.Save, null)
                         }
                         Spacer(Modifier.width(8.dp))
-                        Text("Save to CC1101 Plus")
+                        Text("Save to CC1101")
                     }
                 }
             }

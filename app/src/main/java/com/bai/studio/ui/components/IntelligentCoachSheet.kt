@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -48,6 +49,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -114,6 +116,21 @@ fun IntelligentCoachSheet(
 
     var activeTab by rememberSaveable { mutableStateOf(CoachSheetTab.CHAT) }
     var draft by remember { mutableStateOf("") }
+    val chatListState = rememberLazyListState()
+
+    LaunchedEffect(state.messages.size, state.messages.lastOrNull()?.text, isBusy) {
+        if (activeTab != CoachSheetTab.CHAT && isBusy) {
+            activeTab = CoachSheetTab.CHAT
+        }
+        val targetIndex = when {
+            isBusy -> state.messages.size
+            state.messages.isNotEmpty() -> state.messages.lastIndex
+            else -> 0
+        }
+        if (state.messages.isNotEmpty() || isBusy) {
+            chatListState.animateScrollToItem(targetIndex)
+        }
+    }
 
     // Hands-free "/voice" conversation loop
     val voiceScope = rememberCoroutineScope()
@@ -305,6 +322,7 @@ fun IntelligentCoachSheet(
 
                     // Conversation Stream
                     LazyColumn(
+                        state = chatListState,
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth(),
@@ -423,7 +441,7 @@ fun IntelligentCoachSheet(
                         item {
                             BaiSurfaceCard(variant = BaiCardVariant.TACTICAL) {
                                 Text(
-                                    text = "LilyGO T-Embed CC1101 Plus · Subsystem Matrix",
+                                    text = "LilyGO T-Embed CC1101 · Subsystem Matrix",
                                     color = colors.accentPrimary,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold

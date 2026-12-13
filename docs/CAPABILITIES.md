@@ -2,7 +2,7 @@
 
 > **Navigation**: [Documentation Hub](README.md) • [User Guide & Manual](USER_GUIDE.md) • **Capabilities Reference** • [System Architecture](architecture.md) • [AI Router](AI_ROUTER.md)
 
-BAI-Studio pairs a **LilyGO T-Embed CC1101 Plus** running **Bruce Firmware Beta** (`betaRelease` / `dev`) with an Android companion app over **USB-C OTG Serial**, **Wi-Fi Direct / WebUI**, and **Bluetooth Low Energy (BLE)**.
+BAI-Studio pairs a **LilyGO T-Embed CC1101** running **Bruce Firmware Beta** (`betaRelease` / `dev`) with an Android companion app over **USB-C OTG Serial**, **Wi-Fi Direct / WebUI**, and **Bluetooth Low Energy (BLE)**.
 
 ---
 

@@ -8,7 +8,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Bruce Wi-Fi Transport Implementation for LilyGO T-Embed CC1101 Plus.
+ * Bruce Wi-Fi Transport Implementation for LilyGO T-Embed CC1101.
  * Wraps BruceWifiClient into the DeviceTransport interface.
  */
 @Singleton

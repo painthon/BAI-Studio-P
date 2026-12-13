@@ -136,7 +136,7 @@ TE: 400
 ### Key constraints:
 - Frequency range: 300000000–928000000 Hz (common: 300/315/390/433920000/868350000/915000000)
 - Valid presets: FuriHalSubGhzPresetOok270Async, FuriHalSubGhzPresetOok650Async, FuriHalSubGhzPreset2FSKDev238Async, FuriHalSubGhzPreset2FSKDev476Async
-- External Antenna Tuning (T-Embed CC1101 Plus): High-gain external SMA antenna supports full power output (+10 to +12 dBm). Ensure correct band match (315, 433, or 868/915 MHz).
+- Internal CC1101 Antenna Tuning (T-Embed CC1101): Internal Sub-GHz antenna supports up to +10 dBm output; keep band-matched (315, 433, or 868/915 MHz) for clean TX/RX.
 - RAW_Data: positive = signal high (microseconds), negative = signal low. Must alternate.
 - For RAW: generate at least 20-50 realistic timing values per RAW_Data line
 - Common protocols: Princeton (24-bit), CAME (12/24-bit), GateTX, Holtek, Linear, Nice FLO

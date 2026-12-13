@@ -20,7 +20,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Bruce Firmware Protocol Engine for LilyGO T-Embed CC1101 Plus.
+ * Bruce Firmware Protocol Engine for LilyGO T-Embed CC1101.
  * Handles serial framing, response delimiter matching, and structured parsing of
  * Sub-GHz, native Wi-Fi, nRF24, PN532 NFC, and BadUSB telemetry.
  */
