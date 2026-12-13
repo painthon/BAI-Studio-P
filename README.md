@@ -9,7 +9,7 @@
 
 # BAI-Studio — AI Command Center for LilyGO T-Embed CC1101 Plus
 
-Android companion app for controlling a **LilyGO T-Embed CC1101 Plus** running **Bruce Firmware Beta** (`betaRelease` / `dev`) over Bluetooth LE, Wi-Fi, or USB-C OTG — using natural language or dedicated hardware attack & recon screens.
+Android companion app for controlling a **LilyGO T-Embed CC1101 Plus** running **Bruce Firmware Beta** (`betaRelease` / `dev`) over Bluetooth LE, Wi-Fi, or USB-C OTG — using **hands-free voice (`/voice`)**, natural-language chat, or dedicated hardware attack & recon screens.
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://developer.android.com)
@@ -31,7 +31,7 @@ Android companion app for controlling a **LilyGO T-Embed CC1101 Plus** running *
 The LilyGO T-Embed CC1101 Plus running Bruce Firmware Beta packs an ESP32-S3, CC1101 Sub-GHz transceiver, nRF24L01+, PN532 NFC/RFID interface, 38 kHz IR blaster, microphone/speaker, and 8-LED WS2812 ring into one handheld tool. **BAI-Studio** gives you a clean mobile touchscreen cockpit and optional AI assistant over BLE, Wi-Fi (`192.168.4.1` / `bruce.local`), or USB-C OTG:
 
 - **Direct Bruce Beta Hardware Tabs** — Dedicated touch panels for **Wi-Fi Attacks** (Karma, Deauth, Handshake, Beacon SPAM, Evil Portal, Sniffer, ARP, NetCut, WiFite), **BLE Attacks** (BLE Spam, BLE Suite HID Exploits, BadBLE, iBeacon), **RFID & NFC** (`rfid` CLI, NDEF, EMV, 125 kHz, Chameleon), and **All Tools** (Infrared, Sub-GHz RF, nRF24, FM, BadUSB DuckyScript v3, Wire Tools, GPS Wardriving, BruceJS).
-- **Natural-Language AI & `/voice`** — Ask in plain English by text, hands-free `/voice`, or camera photo to inspect `/sdcard/` files, identify an FCC ID, synthesize signals, or build BadUSB scripts.
+- **Full Hands-Free Voice Control (`/voice`) & Natural-Language AI** — Perform **any** operation by voice—run Wi-Fi, BLE, RFID/NFC, IR, Sub-GHz, or BadUSB commands, inspect `/sdcard/` files, check device telemetry, identify an FCC ID, synthesize signals, or build payloads—via continuous hands-free `/voice`, text chat, or camera photo.
 - **Offline-First & Private** — Works 100% offline for direct hardware control, searchable in-app manuals, and local loopback LLMs (`OlliteRT`, `Ollama`, `llama.cpp`), or connects to any HTTPS OpenAI-compatible API with AES-256-GCM encrypted keys.
 - **Exact State Preservation & Biometric Lock** — Zero-timeout biometric lock with `FLAG_SECURE` recents shielding that keeps your active page, scroll position, and typed configurations intact when returning from the background.
 - **Safety-First Risk Engine** — Every AI action is risk-classified (`Low`, `Medium`, `High`, `Blocked`) with inline file diffs, hold-to-confirm gates, optional physical rotary-button confirmation (`IO0`), and a local Room audit log.
@@ -80,7 +80,7 @@ Or open the folder in **Android Studio** (JDK 17+, Android SDK 35) and press **R
 
 ### 1. AI Chat, `/voice` & Prompt Studio (`Chat`)
 - **Plain-English Hardware Operator**: List/edit `/sdcard/` captures, check `[BAT]` battery/charging telemetry, generate `.sub` / `.ir` / DuckyScript v3 payloads, or download community scripts from GitHub.
-- **Hands-Free `/voice`**: Type `/voice` in Chat (after granting microphone access once) for a continuous phone-side `SpeechRecognizer -> AI -> Android TTS` voice loop; stop anytime with `/voice stop` or by saying *"stop"*.
+- **Hands-Free `/voice` (Full Voice Operation)**: Type `/voice` in Chat (after granting microphone access once) to run **all** hardware, file, recon, and payload operations completely hands-free via a continuous phone-side `SpeechRecognizer -> AI -> Android TTS` voice loop; stop anytime with `/voice stop` or by saying *"stop"*.
 - **Collapsible Prompt Studio**: Per-session system instructions, quick technique chips (`Sub-GHz`, `BadUSB`, `Bruce CLI`, `JSON`), `/slash` commands, `{{variable:default}}` templates, and A/B run comparison.
 
 ### 2. Studio Workbench (`Studio` — 12 Tabs)
