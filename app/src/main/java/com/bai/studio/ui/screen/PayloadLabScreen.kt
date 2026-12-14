@@ -33,6 +33,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.bai.studio.domain.model.*
+import com.bai.studio.ui.components.ResizableTextAnswerBox
+import com.bai.studio.ui.components.TextAnswerResizeAndFullscreenIcons
+import com.bai.studio.ui.components.rememberResizableTextState
 import com.bai.studio.ui.theme.*
 import com.bai.studio.ui.viewmodel.PayloadLabViewModel
 
@@ -236,11 +239,21 @@ private fun BadUsbTab(viewModel: PayloadLabViewModel) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Divider()
 
-                Text(
-                    "Generated Script",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
+                val scriptPreviewState = rememberResizableTextState(generatedScript)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "Generated Script",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextAnswerResizeAndFullscreenIcons(state = scriptPreviewState)
+                    }
+                }
 
                 // Script name input
                 OutlinedTextField(
@@ -261,17 +274,19 @@ private fun BadUsbTab(viewModel: PayloadLabViewModel) {
                     shape = RoundedCornerShape(8.dp),
                     color = Color(0xFF1E1E1E)
                 ) {
-                    SelectionContainer {
-                        Text(
-                            text = generatedScript ?: "",
-                            modifier = Modifier
-                                .padding(12.dp)
-                                .horizontalScroll(rememberScrollState()),
-                            fontFamily = FontFamily.Monospace,
-                            fontSize = 12.sp,
-                            color = Color(0xFF9CDCFE)
-                        )
-                    }
+                    ResizableTextAnswerBox(
+                        text = generatedScript ?: "",
+                        title = "$scriptName.txt",
+                        state = scriptPreviewState,
+                        modifier = Modifier.padding(12.dp),
+                        textColor = Color(0xFF9CDCFE),
+                        textStyle = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                        fontFamily = FontFamily.Monospace,
+                        initialMonospaceFullscreen = true,
+                        alwaysShowDragHandle = true,
+                        horizontalScrollable = true,
+                        handleTint = Color.White.copy(alpha = 0.35f)
+                    )
                 }
 
                 // Action buttons
@@ -506,25 +521,39 @@ private fun EvilPortalTab(viewModel: PayloadLabViewModel) {
                 )
 
                 // HTML preview
+                val htmlPreviewState = rememberResizableTextState(generatedHtml, initialHeightDp = 240f)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "HTML Preview",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextAnswerResizeAndFullscreenIcons(state = htmlPreviewState)
+                    }
+                }
                 Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 300.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(8.dp),
                     color = Color(0xFF1E1E1E)
                 ) {
-                    SelectionContainer {
-                        Text(
-                            text = generatedHtml ?: "",
-                            modifier = Modifier
-                                .padding(12.dp)
-                                .verticalScroll(rememberScrollState())
-                                .horizontalScroll(rememberScrollState()),
-                            fontFamily = FontFamily.Monospace,
-                            fontSize = 10.sp,
-                            color = Color(0xFFCE9178)
-                        )
-                    }
+                    ResizableTextAnswerBox(
+                        text = generatedHtml ?: "",
+                        title = "$portalName.html",
+                        state = htmlPreviewState,
+                        modifier = Modifier.padding(12.dp),
+                        textColor = Color(0xFFCE9178),
+                        textStyle = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                        fontFamily = FontFamily.Monospace,
+                        initialMonospaceFullscreen = true,
+                        alwaysShowDragHandle = true,
+                        horizontalScrollable = true,
+                        handleTint = Color.White.copy(alpha = 0.35f)
+                    )
                 }
 
                 // Action buttons

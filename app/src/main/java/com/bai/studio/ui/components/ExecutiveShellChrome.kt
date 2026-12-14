@@ -26,7 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AccountTree
-import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Palette
@@ -175,9 +175,13 @@ fun BaiExecutiveTopBar(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    BaiStatusPill(
-                        label = activeRouteTitle,
-                        color = colors.accentPrimary
+                    Text(
+                        text = "/ $activeRouteTitle",
+                        color = colors.accentPrimary,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
 
@@ -187,8 +191,8 @@ fun BaiExecutiveTopBar(
                 ) {
                     TopBarQuickPill(
                         label = "Menu",
-                        icon = Icons.Default.Apps,
-                        color = colors.textSecondary,
+                        icon = Icons.Default.Menu,
+                        color = colors.textPrimary,
                         selected = false,
                         onClick = {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -196,10 +200,11 @@ fun BaiExecutiveTopBar(
                         }
                     )
                     TopBarQuickPill(
-                        label = "Theme",
+                        label = "Cycle Theme",
                         icon = Icons.Default.Palette,
                         color = colors.accentSecondary,
                         selected = false,
+                        showLabel = false,
                         onClick = {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onCycleTheme()
@@ -266,6 +271,7 @@ private fun TopBarQuickPill(
     icon: ImageVector,
     color: Color,
     selected: Boolean,
+    showLabel: Boolean = true,
     onClick: () -> Unit
 ) {
     Surface(
@@ -278,7 +284,10 @@ private fun TopBarQuickPill(
         modifier = Modifier.clickable(onClick = onClick)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+            modifier = Modifier.padding(
+                horizontal = if (showLabel) 9.dp else 7.dp,
+                vertical = 4.dp
+            ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
@@ -286,15 +295,17 @@ private fun TopBarQuickPill(
                 imageVector = icon,
                 contentDescription = label,
                 tint = color,
-                modifier = Modifier.size(13.dp)
+                modifier = Modifier.size(if (showLabel) 13.dp else 15.dp)
             )
-            Text(
-                text = label,
-                color = color,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1
-            )
+            if (showLabel) {
+                Text(
+                    text = label,
+                    color = color,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1
+                )
+            }
         }
     }
 }

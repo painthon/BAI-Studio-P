@@ -32,6 +32,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.bai.studio.data.db.DeviceType
 import com.bai.studio.data.db.TrackedDevice
 import com.bai.studio.domain.model.*
+import com.bai.studio.ui.components.FullscreenTextAnswerDialog
+import com.bai.studio.ui.components.ResizableTextAnswerBox
+import com.bai.studio.ui.components.TextAnswerResizeAndFullscreenIcons
+import com.bai.studio.ui.components.rememberResizableTextState
 import com.bai.studio.ui.theme.*
 import com.bai.studio.ui.viewmodel.*
 import kotlin.math.PI
@@ -708,11 +712,23 @@ private fun AnalysisResultView(
 
         // Summary
         item {
-            ResultSection(title = "📋 Summary") {
-                Text(
-                    result.summary,
-                    color = Color.White.copy(alpha = 0.9f),
-                    style = MaterialTheme.typography.bodyMedium
+            val summaryState = rememberResizableTextState(result.summary)
+            ResultSection(
+                title = "📋 Summary",
+                headerActions = {
+                    TextAnswerResizeAndFullscreenIcons(
+                        state = summaryState,
+                        tint = Color.White.copy(alpha = 0.75f)
+                    )
+                }
+            ) {
+                ResizableTextAnswerBox(
+                    text = result.summary,
+                    title = "Oracle Summary",
+                    state = summaryState,
+                    textColor = Color.White.copy(alpha = 0.9f),
+                    textStyle = MaterialTheme.typography.bodyMedium,
+                    handleTint = Color.White.copy(alpha = 0.35f)
                 )
             }
         }
@@ -743,11 +759,23 @@ private fun AnalysisResultView(
 
         // Threat Analysis
         item {
-            ResultSection(title = "⚠️ Threat Analysis") {
-                Text(
-                    result.threatAnalysis,
-                    color = Color.White.copy(alpha = 0.9f),
-                    style = MaterialTheme.typography.bodyMedium
+            val threatState = rememberResizableTextState(result.threatAnalysis)
+            ResultSection(
+                title = "⚠️ Threat Analysis",
+                headerActions = {
+                    TextAnswerResizeAndFullscreenIcons(
+                        state = threatState,
+                        tint = Color.White.copy(alpha = 0.75f)
+                    )
+                }
+            ) {
+                ResizableTextAnswerBox(
+                    text = result.threatAnalysis,
+                    title = "Threat Analysis",
+                    state = threatState,
+                    textColor = Color.White.copy(alpha = 0.9f),
+                    textStyle = MaterialTheme.typography.bodyMedium,
+                    handleTint = Color.White.copy(alpha = 0.35f)
                 )
             }
         }
@@ -885,6 +913,7 @@ private fun ProtocolInfoChip(label: String, value: String) {
 @Composable
 private fun ResultSection(
     title: String,
+    headerActions: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
@@ -894,12 +923,22 @@ private fun ResultSection(
         border = BorderStroke(1.dp, Color(0xFF6B00FF).copy(alpha = 0.3f))
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = Color(0xFF00FFD1)
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF00FFD1),
+                    modifier = Modifier.weight(1f)
+                )
+                if (headerActions != null) {
+                    Row(verticalAlignment = Alignment.CenterVertically, content = headerActions)
+                }
+            }
             Spacer(modifier = Modifier.height(12.dp))
             content()
         }
@@ -1176,34 +1215,11 @@ private fun RawResponseDialog(
     response: String,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = Color(0xFF1A1A2E),
-        title = { Text("Raw AI Response", color = Color.White) },
-        text = {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(400.dp)
-                    .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
-            ) {
-                Text(
-                    response,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(12.dp),
-                    fontFamily = FontFamily.Monospace,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF00FFD1)
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Close", color = Color(0xFF6B00FF))
-            }
-        }
+    FullscreenTextAnswerDialog(
+        title = "Raw AI Response",
+        text = response,
+        initialMonospace = true,
+        onDismiss = onDismiss
     )
 }
 

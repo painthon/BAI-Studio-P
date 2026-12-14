@@ -2,7 +2,7 @@
 
 > **Navigation**: [Documentation Hub](README.md) • [User Guide & Manual](USER_GUIDE.md) • **Capabilities Reference** • [System Architecture](architecture.md) • [AI Router](AI_ROUTER.md)
 
-BAI-Studio pairs a **LilyGO T-Embed CC1101** running **Bruce Firmware Beta** (`betaRelease` / `dev`) with an Android companion app over **USB-C OTG Serial**, **Wi-Fi Direct / WebUI**, and **Bluetooth Low Energy (BLE)**.
+BAI-Studio pairs a **LilyGO T-Embed CC1101** (non-Plus) or **LilyGO T-Embed CC1101 Plus** running **Bruce Firmware Beta** (`betaRelease` / `dev`) with an Android companion app over **USB-C OTG Serial**, **Wi-Fi Direct / WebUI**, and **Bluetooth Low Energy (BLE)**.
 
 ---
 
@@ -23,6 +23,7 @@ BAI-Studio pairs a **LilyGO T-Embed CC1101** running **Bruce Firmware Beta** (`b
 - **Hands-Free `/voice` Conversation (`VoiceConversationController`)**: Typing `/voice` in Chat activates an on-device `SpeechRecognizer -> BaiAgent -> BaiTtsService` loop using neural offline Android Text-to-Speech voices; stops cleanly on `/voice stop` or spoken *"stop"* / *"hang up"*.
 - **Prompt Studio (`PromptStudioEngine`)**: Per-session system prompt overrides, `/slash` controls (`/temp`, `/tokens`, `/json`, `/model`, `/save`, `/load`), `{{variable:default}}` template interpolation, draft undo/redo, and A/B snapshot comparison.
 - **Camera & Image Inspection**: Captures hardware labels, PCBs, or remotes via scoped `FileProvider` cache paths for multimodal protocol analysis.
+- **Fullscreen & Resizable Text Answers (`FullscreenTextAnswer.kt`)**: Any AI or text answer across Chat, Tactical Coach, Spectral Oracle, Payload Lab, Dojo, and Challenge Intel can be dragged vertically to resize, expanded in width, scaled with multiline `A-` / `A+` font-size buttons, or opened in a fullscreen reader with font-size `-` / `+`, monospace toggle, text selection, copy, and TTS.
 
 ---
 

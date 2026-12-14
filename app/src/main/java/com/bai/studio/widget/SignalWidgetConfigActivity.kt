@@ -428,7 +428,7 @@ fun SignalSlot(
                         text = signal.name.substringAfter(" "),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color.White,
-                        maxLines = 1
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
                 }
                 IconButton(

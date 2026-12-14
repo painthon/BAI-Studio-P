@@ -7,24 +7,26 @@
  ╚═════╝ ╚═╝  ╚═╝╚═╝      ╚══════╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝ 
 ```
 
-# BAI-Studio — Android Companion for LilyGO T-Embed CC1101
+# BAI-Studio — Android Companion for LilyGO T-Embed CC1101 & CC1101 Plus
 
-Control a **LilyGO T-Embed CC1101** running **Bruce Firmware Beta** (`dev`) from your Android phone over Bluetooth, Wi-Fi, or a USB cable—using touch controls, plain-English chat, or hands-free `/voice`.
+Control a **LilyGO T-Embed CC1101** (non-Plus) or **LilyGO T-Embed CC1101 Plus** running **Bruce Firmware Beta** (`dev`) from your Android phone over Bluetooth, Wi-Fi, or a USB cable—using touch controls, plain-English chat, or hands-free `/voice`.
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://developer.android.com)
 [![Release](https://img.shields.io/github/v/release/painthon/BAI-Studio-P?label=Release)](https://github.com/painthon/BAI-Studio-P/releases/latest)
-[![Download APK](https://img.shields.io/badge/Download-APK_(v1.0.1)-brightgreen.svg)](https://github.com/painthon/BAI-Studio-P/releases/download/v1.0.1/BAI-Studio-P-release.apk)
+[![Download APK](https://img.shields.io/badge/Download-APK_(v1.0.2)-brightgreen.svg)](https://github.com/painthon/BAI-Studio-P/releases/download/v1.0.2/BAI-Studio-P-release.apk)
 
 ---
 
 ## Quick Start
 
 1. **Install the app** (Android 8.0+):
-   - **[Download `BAI-Studio-P-release.apk` (v1.0.1)](https://github.com/painthon/BAI-Studio-P/releases/download/v1.0.1/BAI-Studio-P-release.apk)** directly, or build from source:
+   - **[Download `BAI-Studio-P-release.apk` (v1.0.2)](https://github.com/painthon/BAI-Studio-P/releases/download/v1.0.2/BAI-Studio-P-release.apk)** directly, or build from source:
      ```bash
      git clone https://github.com/painthon/BAI-Studio-P.git
-     cd BAI-Studio-P && ./gradlew assembleDebug
+     cd BAI-Studio-P
+     ./gradlew assembleDebug    # app/build/outputs/apk/debug/app-debug.apk
+     ./gradlew assembleRelease  # app/build/outputs/apk/release/app-release.apk
      ```
 2. **Connect your T-Embed**:
    - **Flash Bruce Beta**: Open **Device → Bruce Firmware Flasher**, plug in a USB cable, and tap **Flash Now**.
@@ -53,7 +55,7 @@ Control a **LilyGO T-Embed CC1101** running **Bruce Firmware Beta** (`dev`) from
 | [Capabilities Reference](docs/CAPABILITIES.md) | Complete list of hardware tools and supported commands |
 | [System Architecture](docs/architecture.md) | App layers, transport protocols, and security design |
 | [AI Router](docs/AI_ROUTER.md) | Local and cloud AI setup details |
-| [Firmware Guide](firmware/README.md) | Flashing and configuring Bruce Firmware Beta |
+| | [Firmware Guide](firmware/README.md) | Flashing and configuring Bruce Firmware Beta (CC1101 & CC1101 Plus) |
 | [Docs Hub](docs/README.md) | Index of all project documentation |
 
 ---

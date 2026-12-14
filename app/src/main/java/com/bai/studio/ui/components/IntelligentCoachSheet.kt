@@ -32,6 +32,7 @@ import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.VolumeOff
@@ -43,6 +44,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -571,6 +573,7 @@ private fun CoachMessageCard(
 ) {
     val colors = LocalBaiColors.current
     val accent = if (msg.isUser) colors.accentSecondary else colors.accentPrimary
+    val textState = rememberResizableTextState(msg.id)
 
     BaiSurfaceCard(
         variant = if (msg.isUser) BaiCardVariant.SUBTLE else BaiCardVariant.GLASS
@@ -592,8 +595,22 @@ private fun CoachMessageCard(
                     BaiStatusPill(label = "OFFLINE", color = colors.warning)
                 }
             }
-            if (!msg.isUser) {
-                Row {
+            Row {
+                TextAnswerResizeAndFullscreenIcons(
+                    state = textState,
+                    tint = colors.textSecondary,
+                    iconSize = 15.dp,
+                    buttonSize = 28.dp
+                )
+                IconButton(onClick = onCopy, modifier = Modifier.size(28.dp)) {
+                    Icon(
+                        Icons.Default.ContentCopy,
+                        contentDescription = "Copy",
+                        tint = colors.textSecondary,
+                        modifier = Modifier.size(15.dp)
+                    )
+                }
+                if (!msg.isUser) {
                     IconButton(onClick = onSpeak, modifier = Modifier.size(28.dp)) {
                         Icon(
                             Icons.Default.VolumeUp,
@@ -615,12 +632,15 @@ private fun CoachMessageCard(
         }
 
         Spacer(Modifier.height(6.dp))
-        Text(
+        ResizableTextAnswerBox(
             text = msg.text,
-            color = colors.textPrimary,
-            fontSize = 12.sp,
+            title = if (msg.isUser) "Your Question" else "Coach · ${msg.mode.label}",
+            state = textState,
+            textColor = colors.textPrimary,
+            textStyle = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
             fontFamily = if (!msg.isUser && msg.text.contains("`")) FontFamily.Monospace else FontFamily.Default,
-            modifier = Modifier.clickable(onClick = onCopy)
+            handleTint = colors.textSecondary.copy(alpha = 0.35f),
+            onSpeak = if (!msg.isUser) { { onSpeak() } } else null
         )
 
         if (msg.actions.isNotEmpty()) {

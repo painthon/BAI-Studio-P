@@ -45,6 +45,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bai.studio.data.TacticalTopic
+import com.bai.studio.ui.components.ResizableTextAnswerBox
+import com.bai.studio.ui.components.TextAnswerResizeAndFullscreenIcons
+import com.bai.studio.ui.components.rememberResizableTextState
 import com.bai.studio.ui.designsystem.BaiCardVariant
 import com.bai.studio.ui.designsystem.BaiStatusPill
 import com.bai.studio.ui.designsystem.BaiSurfaceCard
@@ -209,6 +212,7 @@ fun DojoScreen(
                 }
 
                 lastEval?.let { eval ->
+                    val evalState = rememberResizableTextState(eval.feedback)
                     Spacer(Modifier.height(8.dp))
                     Surface(
                         shape = RoundedCornerShape(BaiTokens.RadiusSm),
@@ -219,12 +223,37 @@ fun DojoScreen(
                         ),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(
-                            text = eval.feedback,
-                            color = colors.textPrimary,
-                            fontSize = 12.sp,
-                            modifier = Modifier.padding(10.dp)
-                        )
+                        Column(modifier = Modifier.padding(10.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = if (eval.passed) "Evaluation Passed" else "Coach Feedback",
+                                    color = if (eval.passed) colors.success else colors.warning,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    TextAnswerResizeAndFullscreenIcons(
+                                        state = evalState,
+                                        tint = colors.textSecondary,
+                                        iconSize = 14.dp,
+                                        buttonSize = 24.dp
+                                    )
+                                }
+                            }
+                            Spacer(Modifier.height(4.dp))
+                            ResizableTextAnswerBox(
+                                text = eval.feedback,
+                                title = "Dojo Evaluation",
+                                state = evalState,
+                                textColor = colors.textPrimary,
+                                textStyle = androidx.compose.material3.MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                                handleTint = colors.textSecondary.copy(alpha = 0.35f)
+                            )
+                        }
                     }
                 }
 

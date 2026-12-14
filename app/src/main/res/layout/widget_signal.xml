@@ -20,7 +20,8 @@
             android:text="@string/widget_signals_title"
             android:textColor="#FFFFFF"
             android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:singleLine="false" />
 
         <ImageButton
             android:id="@+id/btn_refresh"
@@ -56,7 +57,10 @@
                 android:textSize="10sp"
                 android:textColor="#FFFFFF"
                 android:background="@drawable/widget_button_background"
-                android:textAllCaps="false" />
+                android:textAllCaps="false"
+                android:singleLine="false"
+                android:maxLines="4"
+                android:padding="4dp" />
 
             <Button
                 android:id="@+id/btn_signal_2"
@@ -68,7 +72,10 @@
                 android:textSize="10sp"
                 android:textColor="#FFFFFF"
                 android:background="@drawable/widget_button_background"
-                android:textAllCaps="false" />
+                android:textAllCaps="false"
+                android:singleLine="false"
+                android:maxLines="4"
+                android:padding="4dp" />
         </LinearLayout>
 
         <!-- Row 2 -->
@@ -88,7 +95,10 @@
                 android:textSize="10sp"
                 android:textColor="#FFFFFF"
                 android:background="@drawable/widget_button_background"
-                android:textAllCaps="false" />
+                android:textAllCaps="false"
+                android:singleLine="false"
+                android:maxLines="4"
+                android:padding="4dp" />
 
             <Button
                 android:id="@+id/btn_signal_4"
@@ -100,7 +110,10 @@
                 android:textSize="10sp"
                 android:textColor="#FFFFFF"
                 android:background="@drawable/widget_button_background"
-                android:textAllCaps="false" />
+                android:textAllCaps="false"
+                android:singleLine="false"
+                android:maxLines="4"
+                android:padding="4dp" />
         </LinearLayout>
     </LinearLayout>
 
@@ -113,6 +126,7 @@
         android:textColor="#888888"
         android:textSize="10sp"
         android:gravity="center"
+        android:singleLine="false"
         android:layout_marginTop="4dp" />
 
 </LinearLayout>

@@ -2,7 +2,7 @@
 
 > **Navigation**: [Documentation Hub](README.md) • **User Guide & Manual** • [Capabilities Reference](CAPABILITIES.md) • [System Architecture](architecture.md) • [AI Router](AI_ROUTER.md)
 
-**BAI-Studio** turns your Android phone into a touch-driven hardware cockpit and optional AI assistant for the **LilyGO T-Embed CC1101** running **Bruce Firmware Beta** (`betaRelease` / `dev`).
+**BAI-Studio** turns your Android phone into a touch-driven hardware cockpit and optional AI assistant for the **LilyGO T-Embed CC1101** (non-Plus) and **LilyGO T-Embed CC1101 Plus** running **Bruce Firmware Beta** (`betaRelease` / `dev`).
 
 ---
 
@@ -29,7 +29,7 @@
 
 ### What You Need
 - **Android 8.0+** phone or tablet.
-- **LilyGO T-Embed CC1101** (or standard T-Embed) running **Bruce Firmware Beta** (`betaRelease`).
+- **LilyGO T-Embed CC1101** (non-Plus) or **LilyGO T-Embed CC1101 Plus** running **Bruce Firmware Beta** (`betaRelease`).
 - *(Optional)* **USB-C OTG data cable** for direct firmware flashing or high-speed USB serial.
 - *(Optional)* **AI Backend** if you want natural-language chat or Oracle AI reports:
   - **Local (100% Offline)**: `OlliteRT` (`http://127.0.0.1:8000/v1`), `Ollama` (`http://127.0.0.1:11434/v1`), or `llama.cpp` (`http://127.0.0.1:8080/v1`).
@@ -158,7 +158,7 @@ All learning, planning, and history tools are directly visible without hunting t
 ## 7. Flashing Bruce Firmware Beta
 
 1. Go to **Device** and scroll to **Bruce Firmware Flasher**.
-2. Choose **T-Embed CC1101** or **T-Embed (Standard)**.
+2. Choose **T-Embed CC1101**, **T-Embed CC1101 Plus**, or **T-Embed (Standard)**.
 3. Tap the **Refresh** icon to fetch the latest `betaRelease` (`dev`) metadata from `BruceDevices/firmware`.
 4. Plug in your T-Embed via USB-C OTG and tap **Flash Now** (or choose **Stage to SD** to copy the `.bin` to `/sdcard/update/`, or **Web Flasher** to open `bruce.computer/flasher`).
 

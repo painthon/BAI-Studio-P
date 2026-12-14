@@ -1,10 +1,10 @@
-# Bruce Firmware Integration: LilyGO T-Embed CC1101
+# Bruce Firmware Integration: LilyGO T-Embed CC1101 & CC1101 Plus
 
-This directory contains the firmware patches, pin definitions, and flashing guides for running **Bruce Firmware Beta** (`betaRelease` / `dev`) on the **LilyGO T-Embed CC1101** as the hardware endpoint for **BAI-Studio**.
+This directory contains the firmware patches, pin definitions, and flashing guides for running **Bruce Firmware Beta** (`betaRelease` / `dev`) on both the **LilyGO T-Embed CC1101** (non-Plus) and **LilyGO T-Embed CC1101 Plus** as the hardware endpoint for **BAI-Studio**.
 
 ---
 
-## 1. Hardware Pinout Reference (T-Embed CC1101)
+## 1. Hardware Pinout Reference (T-Embed CC1101 / Plus)
 
 | Peripheral | ESP32-S3 GPIO | Bus / Protocol | Notes |
 | :--- | :--- | :--- | :--- |
@@ -32,8 +32,8 @@ This directory contains the firmware patches, pin definitions, and flashing guid
 ## 2. Flashing Bruce Firmware Beta
 
 ### Option A: In-App USB-C OTG Flasher or Web Flasher (Easiest)
-1. **Directly from BAI-Studio**: Open **Device -> Bruce Firmware Flasher**, choose **T-Embed CC1101**, tap **Refresh** (fetches `betaRelease` from `BruceDevices/firmware`), connect via USB-C OTG, and tap **Flash Now**.
-2. **Or via Browser**: Connect your LilyGO T-Embed CC1101 to a computer using a USB-C data cable, open **[bruce.computer/flasher](https://bruce.computer/flasher)** in Chrome/Edge, select **Beta** for **LilyGO T-Embed CC1101**, and flash.
+1. **Directly from BAI-Studio**: Open **Device -> Bruce Firmware Flasher**, choose **T-Embed CC1101** (or **T-Embed CC1101 Plus**), tap **Refresh** (fetches `betaRelease` from `BruceDevices/firmware`), connect via USB-C OTG, and tap **Flash Now**.
+2. **Or via Browser**: Connect your LilyGO T-Embed to a computer using a USB-C data cable, open **[bruce.computer/flasher](https://bruce.computer/flasher)** in Chrome/Edge, select **Beta** for **LilyGO T-Embed CC1101** or **LilyGO T-Embed CC1101 Plus**, and flash.
 3. Once complete, boot the device and enable the BLE API:
    * Navigate on device: `Config` -> `Advanced` -> `Toggle BLE API` -> **ON**.
 
@@ -45,9 +45,12 @@ To include the native rotary encoder hardware approval and WS2812 LED ring statu
    cd firmware
    ```
 2. Copy `firmware/bruce_t_embed_patch/bai_bruce_hooks.cpp` and `bai_bruce_hooks.h` into Bruce's `src/` directory.
-3. Build for T-Embed CC1101:
+3. Build for T-Embed CC1101 (non-Plus) or CC1101 Plus:
    ```bash
+   # Non-Plus:
    pio run -e lilygo-t-embed-cc1101 -t upload
+   # Plus:
+   pio run -e lilygo-t-embed-cc1101-plus -t upload
    ```
 
 ---

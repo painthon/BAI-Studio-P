@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bai.studio.domain.model.ChallengeBrief
+import com.bai.studio.ui.components.FullscreenTextAnswerDialog
 import com.bai.studio.ui.theme.BaiAccent
 import com.bai.studio.ui.theme.BaiPrimary
 import com.bai.studio.ui.theme.RiskHigh
@@ -384,6 +385,7 @@ private fun ChallengeDetailSheet(
 ) {
     var isEditing by remember(brief.id) { mutableStateOf(false) }
     var showRawText by remember(brief.id) { mutableStateOf(false) }
+    var showFullscreenBrief by remember(brief.id) { mutableStateOf(false) }
 
     var draftTitle by remember(brief.id, brief.updatedAt) { mutableStateOf(brief.title) }
     var draftSummary by remember(brief.id, brief.updatedAt) { mutableStateOf(brief.summary) }
@@ -424,6 +426,9 @@ private fun ChallengeDetailSheet(
                         )
                     }
                 }
+                IconButton(onClick = { showFullscreenBrief = true }) {
+                    Icon(Icons.Default.OpenInFull, contentDescription = "Fullscreen", tint = BaiPrimary)
+                }
                 IconButton(onClick = { onCopy("all challenge info", brief.toCopyableText()) }) {
                     Icon(Icons.Default.ContentCopy, contentDescription = "Copy All", tint = BaiPrimary)
                 }
@@ -439,6 +444,14 @@ private fun ChallengeDetailSheet(
             }
 
             HorizontalDivider()
+
+            if (showFullscreenBrief) {
+                FullscreenTextAnswerDialog(
+                    title = brief.title,
+                    text = brief.toCopyableText(),
+                    onDismiss = { showFullscreenBrief = false }
+                )
+            }
 
             if (isEditing) {
                 OutlinedTextField(

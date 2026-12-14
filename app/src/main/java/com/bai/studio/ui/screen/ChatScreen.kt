@@ -69,6 +69,9 @@ import com.bai.studio.ui.components.PromptParametersBar
 import com.bai.studio.ui.components.PromptVariableStrip
 import com.bai.studio.ui.components.shareMarkdownIntent
 import com.bai.studio.ui.components.ApprovalDialog
+import com.bai.studio.ui.components.ResizableTextAnswerBox
+import com.bai.studio.ui.components.TextAnswerResizeAndFullscreenIcons
+import com.bai.studio.ui.components.rememberResizableTextState
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import com.bai.studio.ui.theme.*
@@ -880,6 +883,7 @@ private fun ChatMessageItem(
     val isAssistant = message.role == MessageRole.ASSISTANT
     val isTool = message.role == MessageRole.TOOL
     val context = LocalContext.current
+    val textState = rememberResizableTextState(message.id)
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -928,7 +932,7 @@ private fun ChatMessageItem(
         }
 
         Column(
-            modifier = Modifier.widthIn(max = 300.dp)
+            modifier = if (textState.isWidthExpanded) Modifier.fillMaxWidth() else Modifier.widthIn(max = 300.dp)
         ) {
             Surface(
                 shape = RoundedCornerShape(
@@ -976,10 +980,14 @@ private fun ChatMessageItem(
                     }
 
                     if (message.content.isNotEmpty()) {
-                        Text(
+                        ResizableTextAnswerBox(
                             text = message.content,
-                            color = if (isUser) Color.White else MaterialTheme.colorScheme.onSurface,
-                            style = MaterialTheme.typography.bodyMedium
+                            title = if (isUser) "Prompt" else "AI Answer",
+                            state = textState,
+                            textColor = if (isUser) Color.White else MaterialTheme.colorScheme.onSurface,
+                            textStyle = MaterialTheme.typography.bodyMedium,
+                            handleTint = if (isUser) Color.White.copy(alpha = 0.4f) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
+                            onSpeak = if (isAssistant && onSpeak != null) onSpeak else null
                         )
                     }
 
@@ -1035,6 +1043,12 @@ private fun ChatMessageItem(
                             tint = if (isUser) BaiPrimary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                         )
                     }
+                    // Resize & Fullscreen buttons
+                    Spacer(modifier = Modifier.width(2.dp))
+                    TextAnswerResizeAndFullscreenIcons(
+                        state = textState,
+                        tint = if (isUser) BaiPrimary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                    )
                     // TTS button for assistant messages
                     if (showTts) {
                         Spacer(modifier = Modifier.width(4.dp))
